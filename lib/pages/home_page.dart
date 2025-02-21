@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:timetable/pages/upload_timetable.dart';
-import 'package:timetable/pages/widgets/drawrer.dart'; // Assuming this is the drawer widget you want to use.
+import 'package:timetable/pages/widgets/drawrer.dart'; // Ensure the correct file name
 import 'package:velocity_x/velocity_x.dart';
 
 class HomePage extends StatefulWidget {
@@ -36,25 +36,21 @@ class _HomePageState extends State<HomePage> {
                   ? "Next Class"
                   : "Timetable",
         ),
-        leading: _selectedIndex == 0
-            ? null // No back button on "Upload Timetable"
-            : IconButton(
-                icon: const Icon(Icons.arrow_back),
-                onPressed: () {
-                  Navigator.pop(context); // Go back to the previous screen
-                },
-              ),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () {
+            Navigator.pop(context);
+          },
+        ),
         actions: [
-          _selectedIndex == 0
-              ? Container() // No drawer button on "Upload Timetable" page
-              : Builder(
-                  builder: (context) => IconButton(
-                    icon: const Icon(Icons.menu),
-                    onPressed: () {
-                      Scaffold.of(context).openDrawer(); // Open the drawer
-                    },
-                  ),
-                ),
+          Builder(
+            builder: (context) => IconButton(
+              icon: const Icon(Icons.menu),
+              onPressed: () {
+                Scaffold.of(context).openDrawer();
+              },
+            ),
+          ),
         ],
       ),
       backgroundColor: context.cardColor,
@@ -74,7 +70,7 @@ class _HomePageState extends State<HomePage> {
       body: SafeArea(
         child: _pages[_selectedIndex],
       ),
-      drawer: const MyDrawer(), // Include the custom drawer here
+      drawer: MyDrawer(),
     );
   }
 }

@@ -1,10 +1,24 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:timetable/pages/widgets/themes.dart';
-import 'package:velocity_x/velocity_x.dart';
+import 'package:url_launcher/url_launcher.dart'; // For launching URLs
 
 class MyDrawer extends StatelessWidget {
-  const MyDrawer({super.key});
+  final String userName;
+  final String userEmail;
+
+  // Default values set to "Guest" if no data is available
+  const MyDrawer(
+      {super.key, this.userName = "Guest", this.userEmail = "guest@gmail.com"});
+
+  Future<void> _launchUrl(Uri url, BuildContext context) async {
+    try {
+      await launchUrl(url, mode: LaunchMode.externalApplication);
+    } catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text("Could not open: ${url.toString()}")),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -14,90 +28,120 @@ class MyDrawer extends StatelessWidget {
     final currentTheme = Theme.of(context);
     final isDarkMode = currentTheme.brightness == Brightness.dark;
 
+    final Color drawerBackgroundColor =
+        isDarkMode ? Colors.black87 : Colors.white;
+
     return Drawer(
       child: Container(
-        color: currentTheme.canvasColor, // Using the theme canvas color
-        child: ListView(
+        color: drawerBackgroundColor,
+        child: Column(
           children: [
+            // Drawer Header
             DrawerHeader(
               padding: EdgeInsets.zero,
               child: UserAccountsDrawerHeader(
                 margin: EdgeInsets.zero,
-                decoration: BoxDecoration(color: currentTheme.cardColor),
+                decoration: BoxDecoration(
+                  color: isDarkMode ? Colors.black54 : Colors.blueGrey[100],
+                ),
                 accountName: Text(
-                  "SURYA PRATIK",
+                  userName, // Uses default "Guest" or login data
                   style: TextStyle(
-                    color: isDarkMode
-                        ? Colors.white
-                        : Colors.black, // Adjust text color
+                    color: isDarkMode ? Colors.white : Colors.black,
                   ),
                 ),
                 accountEmail: Text(
-                  "suryapratik12@gmail.com",
+                  userEmail, // Uses default "guest@gmail.com" or login data
                   style: TextStyle(
-                    color: isDarkMode
-                        ? Colors.white70
-                        : Colors.black54, // Adjust text color
+                    color: isDarkMode ? Colors.white70 : Colors.black54,
                   ),
-                ),
-                currentAccountPicture: CircleAvatar(
-                  backgroundImage: NetworkImage(imageUrl),
                 ),
               ),
             ),
-            // Home ListTile with dynamic colors
+
+            // Home Option
             ListTile(
               leading: Icon(
                 CupertinoIcons.home,
-                color: isDarkMode
-                    ? Colors.white
-                    : Colors.black, // Icon color based on theme
+                color: isDarkMode ? Colors.white : Colors.black,
               ),
               title: Text(
                 "Home",
                 textScaleFactor: 1.2,
                 style: TextStyle(
-                  color: isDarkMode
-                      ? Colors.white
-                      : Colors.black, // Text color based on theme
+                  color: isDarkMode ? Colors.white : Colors.black,
                 ),
               ),
+              onTap: () {
+                Navigator.pop(context);
+              },
             ),
-            // Profile ListTile with dynamic colors
-            ListTile(
-              leading: Icon(
-                CupertinoIcons.profile_circled,
-                color: isDarkMode
-                    ? Colors.white
-                    : Colors.black, // Icon color based on theme
-              ),
+
+            // Spacer to push "Developed By" to the bottom
+            Spacer(),
+
+            // Developed By Section as an ExpansionTile
+            ExpansionTile(
               title: Text(
-                "Profile",
+                "Developed By",
                 textScaleFactor: 1.2,
+                textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: isDarkMode
-                      ? Colors.white
-                      : Colors.black, // Text color based on theme
+                  fontWeight: FontWeight.bold,
+                  color: isDarkMode ? Colors.white : Colors.black,
                 ),
               ),
-            ),
-            // Email ListTile with dynamic colors
-            ListTile(
-              leading: Icon(
-                CupertinoIcons.mail,
-                color: isDarkMode
-                    ? Colors.white
-                    : Colors.black, // Icon color based on theme
-              ),
-              title: Text(
-                "Email Me",
-                textScaleFactor: 1.2,
-                style: TextStyle(
-                  color: isDarkMode
-                      ? Colors.white
-                      : Colors.black, // Text color based on theme
+              children: [
+                // Profile Image inside "Developed By" section
+                CircleAvatar(
+                  radius: 40,
+                  backgroundImage: NetworkImage(imageUrl),
                 ),
-              ),
+                SizedBox(height: 10),
+                Text(
+                  "Surya Pratik",
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: isDarkMode ? Colors.white : Colors.black,
+                  ),
+                ),
+                SizedBox(height: 10),
+
+                // Email and LinkedIn Row (Side by Side)
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    // Email Button
+                    IconButton(
+                      icon: Icon(CupertinoIcons.mail,
+                          color: isDarkMode ? Colors.white : Colors.black),
+                      onPressed: () {
+                        final Uri emailUri = Uri(
+                          scheme: 'mailto',
+                          path: 'suryapratik12@gmail.com',
+                          queryParameters: {'subject': 'Hello Surya!'},
+                        );
+                        _launchUrl(emailUri, context);
+                      },
+                    ),
+
+                    SizedBox(width: 20),
+
+                    // LinkedIn Button
+                    IconButton(
+                      icon: Icon(CupertinoIcons.link,
+                          color: isDarkMode ? Colors.white : Colors.black),
+                      onPressed: () {
+                        final Uri linkedInUri = Uri.parse(
+                            "https://www.linkedin.com/in/surya-pratik");
+                        _launchUrl(linkedInUri, context);
+                      },
+                    ),
+                  ],
+                ),
+              ],
             ),
           ],
         ),

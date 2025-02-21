@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:timetable/pages/home_page.dart';
-import 'package:timetable/pages/login._page.dart';
+import 'package:timetable/pages/login_page.dart';
 import 'package:timetable/pages/register_page.dart';
 import 'package:timetable/pages/utils/routes.dart';
 import 'package:timetable/pages/widgets/themes.dart';

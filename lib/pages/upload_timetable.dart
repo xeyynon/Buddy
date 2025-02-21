@@ -38,26 +38,22 @@ class _UploadTimetablePageState extends State<UploadTimetablePage> {
   // Function to pick file using flutter_file_dialog
   void _pickFile() async {
     final params = OpenFileDialogParams(
-      dialogType: OpenFileDialogType.image,
+      dialogType: OpenFileDialogType.document,
       fileExtensionsFilter: [
-        '.jpg',
-        '.png',
-        '.jpeg'
-      ], // Specify allowed file types by extensions
+        '.jpg', '.png', '.jpeg', '.pdf', '.xlsx', '.docx' // ✅ Expanded formats
+      ],
     );
 
     final file = await FlutterFileDialog.pickFile(params: params);
 
-    if (file != null) {
-      setState(() {
-        _fileName = file.split('/').last; // Extract file name
-      });
-    } else {
-      setState(() {
-        _fileName = null;
-      });
-    }
+    setState(() {
+      _fileName =
+          file?.split('/').last ?? "No file selected"; // ✅ Better feedback
+    });
   }
+
+  bool get _canUpload =>
+      !_isUploading && _fileName != null && _fileName != "No file selected";
 
   @override
   Widget build(BuildContext context) {
@@ -72,22 +68,19 @@ class _UploadTimetablePageState extends State<UploadTimetablePage> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.upload_file, size: 100, color: Colors.blueAccent),
+                  const Icon(Icons.upload_file,
+                      size: 100, color: Colors.blueAccent),
                   const SizedBox(height: 20),
                   const Text(
-                    "Upload your timetable image",
+                    "Upload your timetable file",
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 20),
                   ElevatedButton.icon(
                     onPressed: _isUploading ? null : _pickFile,
                     icon: _isUploading
-                        ? const SizedBox(
-                            width: 20,
-                            height: 20,
-                            child: CircularProgressIndicator(
-                                color: Colors.white, strokeWidth: 2),
-                          )
+                        ? const CircularProgressIndicator(
+                            color: Colors.white, strokeWidth: 2)
                         : const Icon(Icons.file_upload),
                     label: Text(_isUploading ? "Uploading..." : "Select File"),
                     style: ElevatedButton.styleFrom(
@@ -95,8 +88,7 @@ class _UploadTimetablePageState extends State<UploadTimetablePage> {
                           horizontal: 40, vertical: 15),
                       textStyle: const TextStyle(fontSize: 16),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(30),
-                      ),
+                          borderRadius: BorderRadius.circular(30)),
                     ),
                   ),
                   if (_fileName != null)
@@ -110,24 +102,17 @@ class _UploadTimetablePageState extends State<UploadTimetablePage> {
                     ),
                   const SizedBox(height: 20),
                   ElevatedButton(
-                    onPressed: _isUploading || _fileName == null
-                        ? null
-                        : _uploadTimetable,
+                    onPressed: _canUpload ? _uploadTimetable : null,
                     child: _isUploading
-                        ? const SizedBox(
-                            width: 20,
-                            height: 20,
-                            child: CircularProgressIndicator(
-                                color: Colors.white, strokeWidth: 2),
-                          )
+                        ? const CircularProgressIndicator(
+                            color: Colors.white, strokeWidth: 2)
                         : const Text("Upload"),
                     style: ElevatedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 40, vertical: 15),
                       textStyle: const TextStyle(fontSize: 16),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(30),
-                      ),
+                          borderRadius: BorderRadius.circular(30)),
                     ),
                   ),
                 ],
