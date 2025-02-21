@@ -20,55 +20,62 @@ class _RegisterPageState extends State<RegisterPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: context.cardColor,
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(20.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Center(
-                child: Hero(
-                  tag: "register_image",
-                  child: Image.asset("assets/register.gif", height: 150),
-                ),
-              ),
-              20.heightBox,
-              "Register".text.bold.xl4.color(context.accentColor).make(),
-              10.heightBox,
-              "Create your account".text.lg.make(),
-              20.heightBox,
-              TextField(
-                decoration: InputDecoration(
-                    labelText: "College Email", border: OutlineInputBorder()),
-              ),
-              10.heightBox,
-              TextField(
-                decoration: InputDecoration(
-                    labelText: "College ID", border: OutlineInputBorder()),
-              ),
-              10.heightBox,
-              TextField(
-                decoration: InputDecoration(
-                    labelText: "Password", border: OutlineInputBorder()),
-                obscureText: true,
-              ),
-              30.heightBox,
-              Center(
-                child: ElevatedButton(
-                  onPressed: isRegistering ? null : _onRegister,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: context.theme.colorScheme.primary,
-                    shape: const StadiumBorder(),
+    return SafeArea(
+      child: Scaffold(
+        resizeToAvoidBottomInset: true,
+        backgroundColor: context.cardColor,
+        body: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(20.0),
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Center(
+                    child: Hero(
+                      tag: "register_image",
+                      child: Image.asset("assets/images/register.gif",
+                          height: 150),
+                    ),
                   ),
-                  child: isRegistering
-                      ? const CircularProgressIndicator(color: Colors.white)
-                      : "Register".text.color(Colors.white).make(),
-                ).wh(140, 50),
-              ),
-            ],
-          ).p16(),
+                  20.heightBox,
+                  "Register".text.bold.xl4.color(context.accentColor).make(),
+                  10.heightBox,
+                  "Create your account".text.lg.make(),
+                  20.heightBox,
+                  TextField(
+                    decoration: InputDecoration(
+                        labelText: "College Email",
+                        border: OutlineInputBorder()),
+                  ),
+                  10.heightBox,
+                  TextField(
+                    decoration: InputDecoration(
+                        labelText: "College ID", border: OutlineInputBorder()),
+                  ),
+                  10.heightBox,
+                  TextField(
+                    decoration: InputDecoration(
+                        labelText: "Password", border: OutlineInputBorder()),
+                    obscureText: true,
+                  ),
+                  30.heightBox,
+                  Center(
+                    child: ElevatedButton(
+                      onPressed: isRegistering ? null : _onRegister,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: context.theme.colorScheme.primary,
+                        shape: const StadiumBorder(),
+                      ),
+                      child: isRegistering
+                          ? const CircularProgressIndicator(color: Colors.white)
+                          : "Register".text.color(Colors.white).make(),
+                    ).wh(140, 50),
+                  ),
+                ],
+              ).p16(),
+            ),
+          ),
         ),
       ),
     );

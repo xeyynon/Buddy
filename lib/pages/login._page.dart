@@ -32,90 +32,92 @@ class _LoginPageState extends State<LoginPage> {
       backgroundColor: context.canvasColor,
       body: SafeArea(
         child: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Hero(
-                tag: "login_image",
-                child: Image.asset(
-                  "assets/images/login_animation.gif",
-                  height: 200,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Hero(
+                  tag: "login_image",
+                  child: Image.asset(
+                    "assets/images/login_animation.gif",
+                    height: 200,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 20),
+                const SizedBox(height: 20),
 
-              // Dynamic Welcome Text
-              Text(
-                username.isEmpty ? "Welcome" : "Welcome, $username",
-                style: TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.bold,
-                  color: context.accentColor,
-                ),
-              ).animate().fade(duration: 300.ms),
+                // Dynamic Welcome Text
+                Text(
+                  username.isEmpty ? "Welcome" : "Welcome, $username",
+                  style: TextStyle(
+                    fontSize: 28,
+                    fontWeight: FontWeight.bold,
+                    color: context.accentColor,
+                  ),
+                ).animate().fade(duration: 300.ms),
 
-              const SizedBox(height: 30),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 32.0),
-                child: Column(
-                  children: [
-                    TextField(
-                      onChanged: (value) {
-                        setState(() => username = value);
-                      },
-                      decoration: InputDecoration(
-                        labelText: "Username",
-                        border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12)),
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-                    TextField(
-                      obscureText: true,
-                      decoration: InputDecoration(
-                        labelText: "Password",
-                        border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12)),
-                      ),
-                    ),
-                    const SizedBox(height: 40),
-
-                    // Animated Login Button
-                    AnimatedContainer(
-                      duration: const Duration(milliseconds: 300),
-                      transform: isLoading
-                          ? Matrix4.diagonal3Values(0.95, 0.95, 1)
-                          : Matrix4.identity(),
-                      child: ElevatedButton(
-                        onPressed: isLoading ? null : _handleLogin,
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: context.theme.colorScheme.primary,
-                          shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(25)),
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 40, vertical: 15),
+                const SizedBox(height: 30),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 32.0),
+                  child: Column(
+                    children: [
+                      TextField(
+                        onChanged: (value) {
+                          setState(() => username = value);
+                        },
+                        decoration: InputDecoration(
+                          labelText: "Username",
+                          border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12)),
                         ),
-                        child: isLoading
-                            ? const CircularProgressIndicator(
-                                valueColor:
-                                    AlwaysStoppedAnimation(Colors.white),
-                              )
-                            : const Text("Login",
-                                style: TextStyle(
-                                    fontSize: 18, color: Colors.white)),
                       ),
-                    ),
+                      const SizedBox(height: 20),
+                      TextField(
+                        obscureText: true,
+                        decoration: InputDecoration(
+                          labelText: "Password",
+                          border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12)),
+                        ),
+                      ),
+                      const SizedBox(height: 40),
 
-                    TextButton(
-                      onPressed: () =>
-                          Navigator.pushNamed(context, MyRoutes.registerRoute),
-                      child: const Text("Click to Register",
-                          style: TextStyle(fontSize: 16)),
-                    ),
-                  ],
+                      // Animated Login Button
+                      AnimatedContainer(
+                        duration: const Duration(milliseconds: 300),
+                        transform: isLoading
+                            ? Matrix4.diagonal3Values(0.95, 0.95, 1)
+                            : Matrix4.identity(),
+                        child: ElevatedButton(
+                          onPressed: isLoading ? null : _handleLogin,
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: context.theme.colorScheme.primary,
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(25)),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 40, vertical: 15),
+                          ),
+                          child: isLoading
+                              ? const CircularProgressIndicator(
+                                  valueColor:
+                                      AlwaysStoppedAnimation(Colors.white),
+                                )
+                              : const Text("Login",
+                                  style: TextStyle(
+                                      fontSize: 18, color: Colors.white)),
+                        ),
+                      ),
+
+                      TextButton(
+                        onPressed: () => Navigator.pushNamed(
+                            context, MyRoutes.registerRoute),
+                        child: const Text("Click to Register",
+                            style: TextStyle(fontSize: 16)),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

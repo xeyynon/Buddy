@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:timetable/pages/home_page.dart';
 import 'package:timetable/pages/login._page.dart';
 import 'package:timetable/pages/register_page.dart';
 import 'package:timetable/pages/utils/routes.dart';
@@ -23,7 +24,7 @@ class MyApp extends StatelessWidget {
         "/": (context) => const LoginPage(),
         MyRoutes.loginRoute: (context) => const LoginPage(),
         MyRoutes.registerRoute: (context) => RegisterPage(),
-        // MyRoutes.homeRoute: (context) => const HomePage(),
+        MyRoutes.homeRoute: (context) => const HomePage(),
 
         // MyRoutes.cartRoute: (context) => const CartPage(),
       },
