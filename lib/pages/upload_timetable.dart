@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_file_dialog/flutter_file_dialog.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'dart:io';
+import 'package:file_picker/file_picker.dart';
 
 class UploadTimetablePage extends StatefulWidget {
   const UploadTimetablePage({super.key});
@@ -11,22 +14,76 @@ class UploadTimetablePage extends StatefulWidget {
 class _UploadTimetablePageState extends State<UploadTimetablePage> {
   bool _isUploading = false;
   double _opacity = 0.0;
-  String? _fileName;
+  String? _filePath;
 
   @override
   void initState() {
     super.initState();
+    _loadSavedFile(); // Load previously uploaded file
     Future.delayed(const Duration(milliseconds: 300), () {
-      if (mounted) {
-        setState(() => _opacity = 1.0);
-      }
+      if (mounted) setState(() => _opacity = 1.0);
     });
   }
 
+  // ✅ Load previously uploaded file from SharedPreferences
+  Future<void> _loadSavedFile() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    setState(() {
+      _filePath = prefs.getString("uploaded_file");
+    });
+  }
+
+  // ✅ Save the uploaded file path
+  Future<void> _saveFile(String path) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setString("uploaded_file", path);
+    setState(() {
+      _filePath = path;
+    });
+  }
+
+  // ✅ Remove the uploaded file
+  Future<void> _removeFile() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.remove("uploaded_file");
+    setState(() {
+      _filePath = null;
+    });
+  }
+
+  // ✅ Pick a file using flutter_file_dialog
+  void _pickFile() async {
+    FilePickerResult? result = await FilePicker.platform.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: [
+        'jpg',
+        'png',
+        'jpeg',
+        'pdf',
+        'xlsx',
+        'docx'
+      ], // ✅ Supported formats
+    );
+
+    if (result != null && result.files.single.path != null) {
+      _saveFile(result.files.single.path!);
+    } else {
+      // Handle file selection cancellation
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("No file selected."),
+          backgroundColor: Colors.red,
+        ),
+      );
+    }
+  }
+
+  // ✅ Upload logic (simulated delay)
   void _uploadTimetable() async {
     setState(() => _isUploading = true);
     await Future.delayed(const Duration(seconds: 3));
     setState(() => _isUploading = false);
+
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
         content: Text("Timetable uploaded successfully!"),
@@ -35,25 +92,7 @@ class _UploadTimetablePageState extends State<UploadTimetablePage> {
     );
   }
 
-  // Function to pick file using flutter_file_dialog
-  void _pickFile() async {
-    final params = OpenFileDialogParams(
-      dialogType: OpenFileDialogType.document,
-      fileExtensionsFilter: [
-        '.jpg', '.png', '.jpeg', '.pdf', '.xlsx', '.docx' // ✅ Expanded formats
-      ],
-    );
-
-    final file = await FlutterFileDialog.pickFile(params: params);
-
-    setState(() {
-      _fileName =
-          file?.split('/').last ?? "No file selected"; // ✅ Better feedback
-    });
-  }
-
-  bool get _canUpload =>
-      !_isUploading && _fileName != null && _fileName != "No file selected";
+  bool get _canUpload => !_isUploading && _filePath != null;
 
   @override
   Widget build(BuildContext context) {
@@ -91,30 +130,53 @@ class _UploadTimetablePageState extends State<UploadTimetablePage> {
                           borderRadius: BorderRadius.circular(30)),
                     ),
                   ),
-                  if (_fileName != null)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 20),
-                      child: Text(
-                        'Selected file: $_fileName',
-                        style: const TextStyle(
-                            fontSize: 16, fontWeight: FontWeight.w500),
+                  if (_filePath != null) ...[
+                    const SizedBox(height: 20),
+
+                    // ✅ Display selected file name
+                    Text(
+                      'Selected file: ${_filePath!.split('/').last}',
+                      style: const TextStyle(
+                          fontSize: 16, fontWeight: FontWeight.w500),
+                    ),
+
+                    const SizedBox(height: 20),
+
+                    // ✅ Preview if it's an image
+                    if (_filePath!.endsWith('.jpg') ||
+                        _filePath!.endsWith('.png') ||
+                        _filePath!.endsWith('.jpeg'))
+                      Image.file(File(_filePath!),
+                          height: 200, fit: BoxFit.cover),
+
+                    const SizedBox(height: 20),
+
+                    // ✅ Upload button
+                    ElevatedButton(
+                      onPressed: _canUpload ? _uploadTimetable : null,
+                      style: ElevatedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 40, vertical: 15),
+                        textStyle: const TextStyle(fontSize: 16),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(30)),
                       ),
+                      child: _isUploading
+                          ? const CircularProgressIndicator(
+                              color: Colors.white, strokeWidth: 2)
+                          : const Text("Upload"),
                     ),
-                  const SizedBox(height: 20),
-                  ElevatedButton(
-                    onPressed: _canUpload ? _uploadTimetable : null,
-                    child: _isUploading
-                        ? const CircularProgressIndicator(
-                            color: Colors.white, strokeWidth: 2)
-                        : const Text("Upload"),
-                    style: ElevatedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 40, vertical: 15),
-                      textStyle: const TextStyle(fontSize: 16),
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(30)),
+
+                    const SizedBox(height: 10),
+
+                    // ✅ Remove file button
+                    TextButton.icon(
+                      onPressed: _removeFile,
+                      icon: const Icon(Icons.delete, color: Colors.red),
+                      label: const Text("Remove File",
+                          style: TextStyle(color: Colors.red)),
                     ),
-                  ),
+                  ],
                 ],
               ),
             ),
