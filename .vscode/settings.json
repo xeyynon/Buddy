@@ -1,3 +1,4 @@
 {
-    "cmake.sourceDirectory": "E:/Flut/timetable/linux"
+    "cmake.sourceDirectory": "E:/Flut/timetable/linux",
+    "java.configuration.updateBuildConfiguration": "interactive"
 }

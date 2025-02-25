@@ -2,17 +2,28 @@ allprojects {
     repositories {
         google()
         mavenCentral()
+        jcenter() // Fallback in case some dependencies require JCenter
     }
 }
 
 rootProject.buildDir = "../build"
+
 subprojects {
     project.buildDir = "${rootProject.buildDir}/${project.name}"
-}
-subprojects {
     project.evaluationDependsOn(":app")
 }
 
+// Ensure all dependencies use the latest versions to avoid conflicts
+subprojects {
+    configurations.all {
+        resolutionStrategy {
+            force 'androidx.core:core-ktx:1.9.0' // Update this if needed
+            cacheChangingModulesFor 0, 'seconds'
+        }
+    }
+}
+
+// Clean Task
 tasks.register("clean", Delete) {
     delete rootProject.buildDir
 }

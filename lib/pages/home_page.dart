@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:timetable/pages/next_class.dart';
 import 'package:timetable/pages/upload_timetable.dart';
 import 'package:timetable/pages/widgets/drawrer.dart'; // Ensure the correct file name
 import 'package:velocity_x/velocity_x.dart';
@@ -15,7 +16,8 @@ class _HomePageState extends State<HomePage> {
 
   final List<Widget> _pages = [
     UploadTimetablePage(),
-    Center(child: Text("Next Class Page")),
+    NextClassPage(),
+    // Center(child: Text("Next Class Page")),
     Center(child: Text("Timetable Page")),
   ];
 

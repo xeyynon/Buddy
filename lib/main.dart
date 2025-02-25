@@ -4,8 +4,22 @@ import 'package:timetable/pages/login_page.dart';
 import 'package:timetable/pages/register_page.dart';
 import 'package:timetable/pages/utils/routes.dart';
 import 'package:timetable/pages/widgets/themes.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
-void main() {
+final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
+    FlutterLocalNotificationsPlugin();
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  const AndroidInitializationSettings initializationSettingsAndroid =
+      AndroidInitializationSettings('@mipmap/ic_launcher');
+
+  const InitializationSettings initializationSettings =
+      InitializationSettings(android: initializationSettingsAndroid);
+
+  await flutterLocalNotificationsPlugin.initialize(initializationSettings);
+
   runApp(const MyApp());
 }
 
@@ -25,8 +39,6 @@ class MyApp extends StatelessWidget {
         MyRoutes.loginRoute: (context) => const LoginPage(),
         MyRoutes.registerRoute: (context) => RegisterPage(),
         MyRoutes.homeRoute: (context) => const HomePage(),
-
-        // MyRoutes.cartRoute: (context) => const CartPage(),
       },
     );
   }

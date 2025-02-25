@@ -1,0 +1,1058 @@
+{
+    "Tuesday": {
+        "Theory": {
+            "TEE1": {
+                "subject": "Free",
+                "time": [
+                    "08:00",
+                    "08:50"
+                ],
+                "location": "NA"
+            },
+            "A1": {
+                "subject": "MAT1003",
+                "time": [
+                    "09:00",
+                    "09:50"
+                ],
+                "location": "118-AB-2"
+            },
+            "B1": {
+                "subject": "CSE2001",
+                "time": [
+                    "10:00",
+                    "10:50"
+                ],
+                "location": "110-CB"
+            },
+            "C1": {
+                "subject": "CSE1021",
+                "time": [
+                    "11:00",
+                    "11:50"
+                ],
+                "location": "218-CB"
+            },
+            "D1": {
+                "subject": "STS2008",
+                "time": [
+                    "12:00",
+                    "12:50"
+                ],
+                "location": "112-AB-2"
+            },
+            "Lunch": {
+                "subject": "Free",
+                "time": "",
+                "location": "NA"
+            },
+            "E2": {
+                "subject": "Free",
+                "time": [
+                    "14:00",
+                    "14:50"
+                ],
+                "location": "NA"
+            },
+            "SE1": {
+                "subject": "Free",
+                "time": [
+                    "14:00",
+                    "14:50"
+                ],
+                "location": "NA"
+            },
+            "A2": {
+                "subject": "Free",
+                "time": [
+                    "15:00",
+                    "15:50"
+                ],
+                "location": "NA"
+            },
+            "TBB2": {
+                "subject": "Free",
+                "time": [
+                    "16:00",
+                    "16:50"
+                ],
+                "location": "NA"
+            },
+            "G2": {
+                "subject": "Free",
+                "time": [
+                    "16:00",
+                    "16:50"
+                ],
+                "location": "NA"
+            },
+            "C2": {
+                "subject": "Free",
+                "time": [
+                    "17:00",
+                    "17:50"
+                ],
+                "location": "NA"
+            },
+            "TDD2": {
+                "subject": "Free",
+                "time": [
+                    "18:00",
+                    "18:50"
+                ],
+                "location": "NA"
+            }
+        },
+        "Lab": {
+            "L1": {
+                "subject": "Free",
+                "time": [
+                    "08:00",
+                    "08:50"
+                ],
+                "location": "NA"
+            },
+            "L2": {
+                "subject": "Free",
+                "time": [
+                    "09:00",
+                    "09:50"
+                ],
+                "location": "NA"
+            },
+            "L3": {
+                "subject": "Free",
+                "time": [
+                    "10:00",
+                    "10:50"
+                ],
+                "location": "NA"
+            },
+            "L4": {
+                "subject": "Free",
+                "time": [
+                    "11:00",
+                    "11:50"
+                ],
+                "location": "NA"
+            },
+            "L5": {
+                "subject": "Free",
+                "time": [
+                    "11:00",
+                    "11:50"
+                ],
+                "location": "NA"
+            },
+            "L6": {
+                "subject": "Free",
+                "time": [
+                    "12:00",
+                    "12:50"
+                ],
+                "location": "NA"
+            },
+            "Lunch": {
+                "subject": "Free",
+                "time": "",
+                "location": "NA"
+            },
+            "L31": {
+                "subject": "MGT1001",
+                "time": [
+                    "14:00",
+                    "14:50"
+                ],
+                "location": "NA"
+            },
+            "L32": {
+                "subject": "MGT1001",
+                "time": [
+                    "14:50",
+                    "15:40"
+                ],
+                "location": "NA"
+            },
+            "L33": {
+                "subject": "Free",
+                "time": [
+                    "16:00",
+                    "16:50"
+                ],
+                "location": "NA"
+            },
+            "L34": {
+                "subject": "Free",
+                "time": [
+                    "16:50",
+                    "17:40"
+                ],
+                "location": "NA"
+            },
+            "L35": {
+                "subject": "Free",
+                "time": [
+                    "18:00",
+                    "18:50"
+                ],
+                "location": "NA"
+            },
+            "L36": {
+                "subject": "Free",
+                "time": [
+                    "18:50",
+                    "19:30"
+                ],
+                "location": "NA"
+            }
+        }
+    },
+    "Wednesday": {
+        "Theory": {
+            "TG1": {
+                "subject": "Free",
+                "time": [
+                    "08:00",
+                    "08:50"
+                ],
+                "location": "NA"
+            },
+            "D1": {
+                "subject": "STS2008",
+                "time": [
+                    "09:00",
+                    "09:50"
+                ],
+                "location": "112-AB-2"
+            },
+            "F1": {
+                "subject": "CSE1022",
+                "time": [
+                    "10:00",
+                    "10:50"
+                ],
+                "location": "NA"
+            },
+            "E1": {
+                "subject": "MGT1040",
+                "time": [
+                    "11:00",
+                    "11:50"
+                ],
+                "location": "111-AB-2"
+            },
+            "SE2": {
+                "subject": "Free",
+                "time": [
+                    "11:00",
+                    "11:50"
+                ],
+                "location": "NA"
+            },
+            "B1": {
+                "subject": "CSE2001",
+                "time": [
+                    "12:00",
+                    "12:50"
+                ],
+                "location": "110-CB"
+            },
+            "Lunch": {
+                "subject": "Free",
+                "time": "",
+                "location": "NA"
+            },
+            "D2": {
+                "subject": "Free",
+                "time": [
+                    "14:00",
+                    "14:50"
+                ],
+                "location": "NA"
+            },
+            "E2": {
+                "subject": "Free",
+                "time": [
+                    "15:00",
+                    "15:50"
+                ],
+                "location": "NA"
+            },
+            "SE1": {
+                "subject": "Free",
+                "time": [
+                    "15:00",
+                    "15:50"
+                ],
+                "location": "NA"
+            },
+            "F2": {
+                "subject": "Free",
+                "time": [
+                    "16:00",
+                    "16:50"
+                ],
+                "location": "NA"
+            },
+            "G2": {
+                "subject": "Free",
+                "time": [
+                    "16:00",
+                    "16:50"
+                ],
+                "location": "NA"
+            },
+            "B2": {
+                "subject": "Free",
+                "time": [
+                    "17:00",
+                    "17:50"
+                ],
+                "location": "NA"
+            },
+            "TCC2": {
+                "subject": "Free",
+                "time": [
+                    "18:00",
+                    "18:50"
+                ],
+                "location": "NA"
+            }
+        },
+        "Lab": {
+            "L7": {
+                "subject": "Free",
+                "time": [
+                    "08:00",
+                    "08:50"
+                ],
+                "location": "NA"
+            },
+            "L8": {
+                "subject": "Free",
+                "time": [
+                    "09:00",
+                    "09:50"
+                ],
+                "location": "NA"
+            },
+            "L9": {
+                "subject": "Free",
+                "time": [
+                    "09:50",
+                    "10:40"
+                ],
+                "location": "NA"
+            },
+            "L10": {
+                "subject": "Free",
+                "time": [
+                    "11:00",
+                    "11:50"
+                ],
+                "location": "NA"
+            },
+            "L11": {
+                "subject": "Free",
+                "time": [
+                    "11:50",
+                    "12:40"
+                ],
+                "location": "NA"
+            },
+            "L12": {
+                "subject": "Free",
+                "time": [
+                    "12:40",
+                    "13:30"
+                ],
+                "location": "NA"
+            },
+            "Lunch": {
+                "subject": "Free",
+                "time": "",
+                "location": "NA"
+            },
+            "L37": {
+                "subject": "Free",
+                "time": [
+                    "14:00",
+                    "14:50"
+                ],
+                "location": "NA"
+            },
+            "L38": {
+                "subject": "Free",
+                "time": [
+                    "14:50",
+                    "15:40"
+                ],
+                "location": "NA"
+            },
+            "L39": {
+                "subject": "Free",
+                "time": [
+                    "16:00",
+                    "16:50"
+                ],
+                "location": "NA"
+            },
+            "L40": {
+                "subject": "Free",
+                "time": [
+                    "16:50",
+                    "17:40"
+                ],
+                "location": "NA"
+            },
+            "L41": {
+                "subject": "Free",
+                "time": [
+                    "18:00",
+                    "18:50"
+                ],
+                "location": "NA"
+            },
+            "L42": {
+                "subject": "Free",
+                "time": [
+                    "18:50",
+                    "19:30"
+                ],
+                "location": "NA"
+            }
+        }
+    },
+    "Thursday": {
+        "Theory": {
+            "TF1": {
+                "subject": "Free",
+                "time": [
+                    "08:00",
+                    "08:50"
+                ],
+                "location": "NA"
+            },
+            "TC1": {
+                "subject": "CSE1021",
+                "time": [
+                    "09:00",
+                    "09:50"
+                ],
+                "location": "218-CB"
+            },
+            "TD1": {
+                "subject": "STS2008",
+                "time": [
+                    "10:00",
+                    "10:50"
+                ],
+                "location": "112-AB-2"
+            },
+            "TA1": {
+                "subject": "Free",
+                "time": [
+                    "11:00",
+                    "11:50"
+                ],
+                "location": "NA"
+            },
+            "TFF1": {
+                "subject": "Free",
+                "time": [
+                    "12:00",
+                    "12:50"
+                ],
+                "location": "NA"
+            },
+            "Lunch": {
+                "subject": "Free",
+                "time": "",
+                "location": "NA"
+            },
+            "B2": {
+                "subject": "Free",
+                "time": [
+                    "14:00",
+                    "14:50"
+                ],
+                "location": "NA"
+            },
+            "F2": {
+                "subject": "Free",
+                "time": [
+                    "15:00",
+                    "15:50"
+                ],
+                "location": "NA"
+            },
+            "SE1": {
+                "subject": "Free",
+                "time": [
+                    "15:00",
+                    "15:50"
+                ],
+                "location": "NA"
+            },
+            "TD2": {
+                "subject": "Free",
+                "time": [
+                    "16:00",
+                    "16:50"
+                ],
+                "location": "NA"
+            },
+            "G2": {
+                "subject": "Free",
+                "time": [
+                    "16:00",
+                    "16:50"
+                ],
+                "location": "NA"
+            },
+            "TA2": {
+                "subject": "Free",
+                "time": [
+                    "17:00",
+                    "17:50"
+                ],
+                "location": "NA"
+            },
+            "TEE2": {
+                "subject": "Free",
+                "time": [
+                    "18:00",
+                    "18:50"
+                ],
+                "location": "NA"
+            }
+        },
+        "Lab": {
+            "L13": {
+                "subject": "Free",
+                "time": [
+                    "08:00",
+                    "08:50"
+                ],
+                "location": "NA"
+            },
+            "L14": {
+                "subject": "Free",
+                "time": [
+                    "09:00",
+                    "09:50"
+                ],
+                "location": "NA"
+            },
+            "L15": {
+                "subject": "Free",
+                "time": [
+                    "09:50",
+                    "10:40"
+                ],
+                "location": "NA"
+            },
+            "L16": {
+                "subject": "Free",
+                "time": [
+                    "11:00",
+                    "11:50"
+                ],
+                "location": "NA"
+            },
+            "L17": {
+                "subject": "Free",
+                "time": [
+                    "11:50",
+                    "12:40"
+                ],
+                "location": "NA"
+            },
+            "L18": {
+                "subject": "Free",
+                "time": [
+                    "12:40",
+                    "13:30"
+                ],
+                "location": "NA"
+            },
+            "Lunch": {
+                "subject": "Free",
+                "time": "",
+                "location": "NA"
+            },
+            "L43": {
+                "subject": "CSE2001",
+                "time": [
+                    "14:00",
+                    "14:50"
+                ],
+                "location": "202-CB"
+            },
+            "L44": {
+                "subject": "CSE2001",
+                "time": [
+                    "14:50",
+                    "15:40"
+                ],
+                "location": "202-CB"
+            },
+            "L45": {
+                "subject": "Free",
+                "time": [
+                    "16:00",
+                    "16:50"
+                ],
+                "location": "NA"
+            },
+            "L46": {
+                "subject": "Free",
+                "time": [
+                    "16:50",
+                    "17:40"
+                ],
+                "location": "NA"
+            },
+            "L47": {
+                "subject": "Free",
+                "time": [
+                    "18:00",
+                    "18:50"
+                ],
+                "location": "NA"
+            },
+            "L48": {
+                "subject": "Free",
+                "time": [
+                    "18:50",
+                    "19:30"
+                ],
+                "location": "NA"
+            }
+        }
+    },
+    "Friday": {
+        "Theory": {
+            "TCC1": {
+                "subject": "Free",
+                "time": [
+                    "08:00",
+                    "08:50"
+                ],
+                "location": "NA"
+            },
+            "TB1": {
+                "subject": "CSE2001",
+                "time": [
+                    "09:00",
+                    "09:50"
+                ],
+                "location": "110-CB"
+            },
+            "TAA1": {
+                "subject": "Free",
+                "time": [
+                    "10:00",
+                    "10:50"
+                ],
+                "location": "NA"
+            },
+            "G1": {
+                "subject": "Free",
+                "time": [
+                    "10:00",
+                    "10:50"
+                ],
+                "location": "NA"
+            },
+            "F1": {
+                "subject": "CSE1022",
+                "time": [
+                    "11:00",
+                    "11:50"
+                ],
+                "location": "NA"
+            },
+            "TE1": {
+                "subject": "Free",
+                "time": [
+                    "12:00",
+                    "12:50"
+                ],
+                "location": "NA"
+            },
+            "SD2": {
+                "subject": "Free",
+                "time": [
+                    "12:00",
+                    "12:50"
+                ],
+                "location": "NA"
+            },
+            "Lunch": {
+                "subject": "Free",
+                "time": "",
+                "location": "NA"
+            },
+            "C2": {
+                "subject": "Free",
+                "time": [
+                    "14:00",
+                    "14:50"
+                ],
+                "location": "NA"
+            },
+            "TB2": {
+                "subject": "Free",
+                "time": [
+                    "15:00",
+                    "15:50"
+                ],
+                "location": "NA"
+            },
+            "TAA2": {
+                "subject": "Free",
+                "time": [
+                    "16:00",
+                    "16:50"
+                ],
+                "location": "NA"
+            },
+            "G2": {
+                "subject": "Free",
+                "time": [
+                    "16:00",
+                    "16:50"
+                ],
+                "location": "NA"
+            },
+            "TE2": {
+                "subject": "Free",
+                "time": [
+                    "17:00",
+                    "17:50"
+                ],
+                "location": "NA"
+            },
+            "SD1": {
+                "subject": "Free",
+                "time": [
+                    "17:00",
+                    "17:50"
+                ],
+                "location": "NA"
+            },
+            "TF2": {
+                "subject": "Free",
+                "time": [
+                    "18:00",
+                    "18:50"
+                ],
+                "location": "NA"
+            }
+        },
+        "Lab": {
+            "L19": {
+                "subject": "Free",
+                "time": [
+                    "08:00",
+                    "08:50"
+                ],
+                "location": "NA"
+            },
+            "L20": {
+                "subject": "Free",
+                "time": [
+                    "09:00",
+                    "09:50"
+                ],
+                "location": "NA"
+            },
+            "L21": {
+                "subject": "Free",
+                "time": [
+                    "09:50",
+                    "10:40"
+                ],
+                "location": "NA"
+            },
+            "L22": {
+                "subject": "Free",
+                "time": [
+                    "11:00",
+                    "11:50"
+                ],
+                "location": "NA"
+            },
+            "L23": {
+                "subject": "Free",
+                "time": [
+                    "11:50",
+                    "12:40"
+                ],
+                "location": "NA"
+            },
+            "L24": {
+                "subject": "Free",
+                "time": [
+                    "12:40",
+                    "13:30"
+                ],
+                "location": "NA"
+            },
+            "Lunch": {
+                "subject": "Free",
+                "time": "",
+                "location": "NA"
+            },
+            "L49": {
+                "subject": "CSE1022",
+                "time": [
+                    "14:00",
+                    "14:50"
+                ],
+                "location": "202-CB"
+            },
+            "L50": {
+                "subject": "CSE1022",
+                "time": [
+                    "14:50",
+                    "15:40"
+                ],
+                "location": "202-CB"
+            },
+            "L51": {
+                "subject": "Free",
+                "time": [
+                    "16:00",
+                    "16:50"
+                ],
+                "location": "NA"
+            },
+            "L52": {
+                "subject": "Free",
+                "time": [
+                    "16:50",
+                    "17:40"
+                ],
+                "location": "NA"
+            },
+            "L53": {
+                "subject": "Free",
+                "time": [
+                    "18:00",
+                    "18:50"
+                ],
+                "location": "NA"
+            },
+            "L54": {
+                "subject": "Free",
+                "time": [
+                    "18:50",
+                    "19:30"
+                ],
+                "location": "NA"
+            }
+        }
+    },
+    "Saturday": {
+        "Theory": {
+            "TDD1": {
+                "subject": "Free",
+                "time": [
+                    "08:00",
+                    "08:50"
+                ],
+                "location": "NA"
+            },
+            "E1": {
+                "subject": "MGT1040",
+                "time": [
+                    "09:00",
+                    "09:50"
+                ],
+                "location": "111-AB-2"
+            },
+            "SE2": {
+                "subject": "Free",
+                "time": [
+                    "09:00",
+                    "09:50"
+                ],
+                "location": "NA"
+            },
+            "C1": {
+                "subject": "CSE1021",
+                "time": [
+                    "10:00",
+                    "10:50"
+                ],
+                "location": "218-CB"
+            },
+            "TBB1": {
+                "subject": "Free",
+                "time": [
+                    "11:00",
+                    "11:50"
+                ],
+                "location": "NA"
+            },
+            "G1": {
+                "subject": "Free",
+                "time": [
+                    "11:00",
+                    "11:50"
+                ],
+                "location": "NA"
+            },
+            "A1": {
+                "subject": "MAT1003",
+                "time": [
+                    "12:00",
+                    "12:50"
+                ],
+                "location": "118-AB-2"
+            },
+            "Lunch": {
+                "subject": "Free",
+                "time": "",
+                "location": "NA"
+            },
+            "D2": {
+                "subject": "Free",
+                "time": [
+                    "14:00",
+                    "14:50"
+                ],
+                "location": "NA"
+            },
+            "TC2": {
+                "subject": "Free",
+                "time": [
+                    "15:00",
+                    "15:50"
+                ],
+                "location": "NA"
+            },
+            "A2": {
+                "subject": "Free",
+                "time": [
+                    "16:00",
+                    "16:50"
+                ],
+                "location": "NA"
+            },
+            "SF1": {
+                "subject": "Free",
+                "time": [
+                    "17:00",
+                    "17:50"
+                ],
+                "location": "NA"
+            }
+        },
+        "Lab": {
+            "L25": {
+                "subject": "Free",
+                "time": [
+                    "08:00",
+                    "08:50"
+                ],
+                "location": "NA"
+            },
+            "L26": {
+                "subject": "Free",
+                "time": [
+                    "09:00",
+                    "09:50"
+                ],
+                "location": "NA"
+            },
+            "L27": {
+                "subject": "Free",
+                "time": [
+                    "09:50",
+                    "10:40"
+                ],
+                "location": "NA"
+            },
+            "L28": {
+                "subject": "Free",
+                "time": [
+                    "11:00",
+                    "11:50"
+                ],
+                "location": "NA"
+            },
+            "L29": {
+                "subject": "Free",
+                "time": [
+                    "11:50",
+                    "12:40"
+                ],
+                "location": "NA"
+            },
+            "L30": {
+                "subject": "Free",
+                "time": [
+                    "12:40",
+                    "13:30"
+                ],
+                "location": "NA"
+            },
+            "Lunch": {
+                "subject": "Free",
+                "time": "",
+                "location": "NA"
+            },
+            "L55": {
+                "subject": "Free",
+                "time": [
+                    "14:00",
+                    "14:50"
+                ],
+                "location": "NA"
+            },
+            "L56": {
+                "subject": "Free",
+                "time": [
+                    "14:50",
+                    "15:40"
+                ],
+                "location": "NA"
+            },
+            "L57": {
+                "subject": "Free",
+                "time": [
+                    "16:00",
+                    "16:50"
+                ],
+                "location": "NA"
+            },
+            "L58": {
+                "subject": "Free",
+                "time": [
+                    "16:50",
+                    "17:40"
+                ],
+                "location": "NA"
+            },
+            "L59": {
+                "subject": "Free",
+                "time": [
+                    "18:00",
+                    "18:50"
+                ],
+                "location": "NA"
+            },
+            "L60": {
+                "subject": "Free",
+                "time": [
+                    "18:50",
+                    "19:30"
+                ],
+                "location": "NA"
+            }
+        }
+    }
+}
