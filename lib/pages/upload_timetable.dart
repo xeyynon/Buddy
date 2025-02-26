@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_file_dialog/flutter_file_dialog.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 
@@ -25,14 +23,16 @@ class _UploadTimetablePageState extends State<UploadTimetablePage> {
   }
 
   void _pickFile() async {
-    FilePickerResult? result = await FilePicker.platform.pickFiles(
+    // file_picker 13: static pickFiles, returns the picked files (empty if cancelled).
+    final files = await FilePicker.pickFiles(
       type: FileType.custom,
       allowedExtensions: ['jpg', 'png', 'jpeg', 'pdf', 'xlsx', 'docx'],
     );
 
-    if (result != null && result.files.single.path != null) {
+    final path = files.isEmpty ? null : files.single.path;
+    if (path != null && mounted) {
       setState(() {
-        _filePath = result.files.single.path!;
+        _filePath = path;
       });
     }
   }

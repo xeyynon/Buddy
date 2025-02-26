@@ -49,7 +49,7 @@ class _NextClassPageState extends State<NextClassPage> {
     const InitializationSettings initializationSettings =
         InitializationSettings(android: initializationSettingsAndroid);
 
-    await _notificationsPlugin.initialize(initializationSettings);
+    await _notificationsPlugin.initialize(settings: initializationSettings);
   }
 
   Future<void> _loadTimetable() async {
@@ -161,12 +161,14 @@ class _NextClassPageState extends State<NextClassPage> {
       debugPrint(
           "🔔 Scheduling notification for $subject at $notificationTime");
 
+      // Chunk 1: only ported to the v23 API. The scheduling bugs B-01..B-03
+      // (daily repeat, colliding IDs, widget-driven scheduling) are fixed in chunk 8.
       _notificationsPlugin.zonedSchedule(
-        classDateTime.millisecondsSinceEpoch % 100000, // Unique Notification ID
-        "Upcoming Class Reminder",
-        "Your class \"$subject\" starts at $classStartTime in $location.",
-        tz.TZDateTime.from(notificationTime, tz.local),
-        const NotificationDetails(
+        id: classDateTime.millisecondsSinceEpoch % 100000,
+        title: "Upcoming Class Reminder",
+        body: "Your class \"$subject\" starts at $classStartTime in $location.",
+        scheduledDate: tz.TZDateTime.from(notificationTime, tz.local),
+        notificationDetails: const NotificationDetails(
           android: AndroidNotificationDetails(
             'class_reminder',
             'Class Notifications',
@@ -174,8 +176,6 @@ class _NextClassPageState extends State<NextClassPage> {
             priority: Priority.high,
           ),
         ),
-        uiLocalNotificationDateInterpretation:
-            UILocalNotificationDateInterpretation.absoluteTime,
         matchDateTimeComponents:
             DateTimeComponents.time, // Ensures daily matching
         androidScheduleMode:
