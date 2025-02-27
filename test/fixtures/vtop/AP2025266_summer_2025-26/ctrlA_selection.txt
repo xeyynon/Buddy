@@ -1,0 +1,83 @@
+
+ 
+
+23BCE8602 (STUDENT) 
+ Time Table
+Semester
+* Only Registered Semester
+Note:
+Students are required to generate the invoice and then proceed to pay the required course fee. Registration is confirmed only if status of the course is 'Registered and Approved' (in regular cases) or 'Registered, Invoice Generated, Fees Paid and Approved' (when there is a requirement for course fee payment).
+Tick the courses you want to pay for, then click Generate Invoice. The invoice will include only the selected courses.
+Select	Sl.No	Class Group	Course	L T P J C	Category	Course Option	Class Nbr	Slot -
+Venue	Faculty Details	Registered / Updated
+Date & Time	Attendance
+Date - Type	Status & Ref No
+	1	General (Semester)	
+CSE2001 - Data Structures and Algorithms
+( Embedded Theory )
+3 0 0 0 3.0	-	
+Grade Improvement
+(CSE2001)	AP2025266000021	
+C+C1+TC+TC1+TCC+TCC1 -
+513-CB
+Adla Padma -
+SCOPE
+11-May-2026 16:02	12-May-2026
+- Biometric	Registered, Invoice Generated and Approved by Academics
+- AM2600062180
+	2	General (Semester)	
+CSE2001 - Data Structures and Algorithms
+( Embedded Lab )
+0 0 2 0 1.0	-	
+Grade Improvement
+(CSE2001)	AP2025266000301	
+L31+L32+L43+L44 -
+416-CB
+MADALA GARGI -
+SCOPE
+11-May-2026 16:07	12-May-2026
+- Biometric	Registered, Invoice Generated and Approved by Academics
+- AM2600062180
+	3	General (Semester)	
+MAT1003 - Discrete Mathematical Structures
+( Theory Only )
+4 0 0 0 4.0	-	
+Grade Improvement
+(MAT1003)	AP2025266000253	
+B+B1+TB+TB1+TBB+TBB1 -
+G13-CB
+R Sinuvasan -
+SAS
+27-Apr-2026 16:03	28-Apr-2026
+- Biometric	Registered, Invoice Generated and Approved by Academics
+- AM2600062180
+	4	General (Semester)	
+STS2008 - Numerical Ability and Cognitive Intelligence
+( Theory Only )
+3 0 0 0 3.0	-	
+Grade Improvement
+(STS2008)	AP2025266000356	
+A+A1+TA+TA1+TAA+TAA1 -
+G11-CB
+YAMINI DURGA -
+VISH
+27-Apr-2026 20:50	28-Apr-2026
+- Biometric	Registered, Invoice Generated and Approved by Academics
+- AM2600062180
+Total Number Of Credits: 11.0
+THEORY	Start	09:00	10:00	11:00	12:00	Lunch	14:00	15:00	16:00	17:00	18:00	19:00
+End	09:50	10:50	11:50	12:50	Lunch	14:50	15:50	16:50	17:50	18:50	19:50
+LAB	Start	09:00	09:50	11:00	11:50	Lunch	14:00	14:50	16:00	16:50	18:00	18:50
+End	09:50	10:40	11:50	12:40	Lunch	14:50	15:40	16:50	17:40	18:50	19:30
+MON	THEORY	TAA-STS2008-TH-G11-CB-ALL	TAA1-STS2008-TH-G11-CB-ALL	TBB-MAT1003-TH-G13-CB-ALL	TBB1-MAT1003-TH-G13-CB-ALL	Lunch	TCC-CSE2001-ETH-513-CB-ALL	TCC1-CSE2001-ETH-513-CB-ALL	TD	TD1	-	-
+LAB	L1	L2	L3	L4	Lunch	L25	L26	L27	L28	L49	L50
+TUE	THEORY	TC-CSE2001-ETH-513-CB-ALL	TC1-CSE2001-ETH-513-CB-ALL	TA-STS2008-TH-G11-CB-ALL	TA1-STS2008-TH-G11-CB-ALL	Lunch	TB-MAT1003-TH-G13-CB-ALL	TB1-MAT1003-TH-G13-CB-ALL	D	D1	-	-
+LAB	L5	L6	L7	L8	Lunch	L29	L30	L31-CSE2001-ELA-416-CB-ALL	L32-CSE2001-ELA-416-CB-ALL	L51	L52
+WED	THEORY	B-MAT1003-TH-G13-CB-ALL	B1-MAT1003-TH-G13-CB-ALL	A-STS2008-TH-G11-CB-ALL	A1-STS2008-TH-G11-CB-ALL	Lunch	C-CSE2001-ETH-513-CB-ALL	C1-CSE2001-ETH-513-CB-ALL	D	D1	-	-
+LAB	L9	L10	L11	L12	Lunch	L33	L34	L35	L36	L53	L54
+THU	THEORY	C-CSE2001-ETH-513-CB-ALL	C1-CSE2001-ETH-513-CB-ALL	B-MAT1003-TH-G13-CB-ALL	B1-MAT1003-TH-G13-CB-ALL	Lunch	A-STS2008-TH-G11-CB-ALL	A1-STS2008-TH-G11-CB-ALL	D	D1	-	-
+LAB	L13	L14	L15	L16	Lunch	L37	L38	L39	L40	L55	L56
+FRI	THEORY	TA-STS2008-TH-G11-CB-ALL	TA1-STS2008-TH-G11-CB-ALL	TC-CSE2001-ETH-513-CB-ALL	TC1-CSE2001-ETH-513-CB-ALL	Lunch	TB-MAT1003-TH-G13-CB-ALL	TB1-MAT1003-TH-G13-CB-ALL	D	D1	-	-
+LAB	L17	L18	L19	L20	Lunch	L41	L42	L43-CSE2001-ELA-416-CB-ALL	L44-CSE2001-ELA-416-CB-ALL	L57	L58
+SAT	THEORY	TBB-MAT1003-TH-G13-CB-ALL	TBB1-MAT1003-TH-G13-CB-ALL	TCC-CSE2001-ETH-513-CB-ALL	TCC1-CSE2001-ETH-513-CB-ALL	Lunch	TAA-STS2008-TH-G11-CB-ALL	TAA1-STS2008-TH-G11-CB-ALL	TD	TD1	-	-
+LAB	L21	L22	L23	L24	Lunch	L45	L46	L47	L48	L59	L60

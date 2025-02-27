@@ -1,0 +1,149 @@
+
+ 
+
+23BCE8602 (STUDENT) 
+ Time Table
+Semester
+* Only Registered Semester
+Note:
+Students are required to generate the invoice and then proceed to pay the required course fee. Registration is confirmed only if status of the course is 'Registered and Approved' (in regular cases) or 'Registered, Invoice Generated, Fees Paid and Approved' (when there is a requirement for course fee payment).
+Tick the courses you want to pay for, then click Generate Invoice. The invoice will include only the selected courses.
+Select	Sl.No	Class Group	Course	L T P J C	Category	Course Option	Class Nbr	Slot -
+Venue	Faculty Details	Registered / Updated
+Date & Time	Attendance
+Date - Type	Status & Ref No
+	1	General (Semester)	
+CHY1009 - Chemistry and Environmental Studies
+( Embedded Theory )
+3 0 0 0 3.0	-	
+Regular
+AP2023247000064	
+A2+TA2 -
+111-AB-2
+Pratheep Kumar -
+SAS
+05-Feb-2024 00:00	06-Feb-2024
+- Biometric	Subject to Offering
+	2	General (Semester)	
+CHY1009 - Chemistry and Environmental Studies
+( Embedded Lab )
+0 0 2 0 1.0	-	
+Regular
+AP2023247000525	
+L35+L36 -
+109-AB-2
+Rajashree Naik -
+SAS
+07-Feb-2024 00:00	08-Feb-2024
+- Biometric	Subject to Offering
+	3	General (Semester)	
+CSE2005 - Object Oriented Programming
+( Embedded Theory )
+3 0 0 0 3.0	-	
+Regular
+AP2023247000189	
+C2+TC2 -
+409-AB-1
+Bharathi V C -
+SCOPE
+05-Feb-2024 00:00	06-Feb-2024
+- Biometric	Subject to Offering
+	4	General (Semester)	
+CSE2005 - Object Oriented Programming
+( Embedded Lab )
+0 0 2 0 1.0	-	
+Regular
+AP2023247000619	
+L4+L5 -
+119-AB-1
+Helen Sharmila A -
+SCOPE
+07-Feb-2024 00:00	08-Feb-2024
+- Biometric	Subject to Offering
+	5	General (Semester)	
+ECE1003 - Digital Logic Design
+( Embedded Theory )
+3 0 0 0 3.0	-	
+Regular
+AP2023247000110	
+B2+TB2 -
+135-AB-1
+Anoop Kumar Mishra -
+SENSE
+05-Feb-2024 00:00	06-Feb-2024
+- Biometric	Subject to Offering
+	6	General (Semester)	
+ECE1003 - Digital Logic Design
+( Embedded Lab )
+0 0 2 0 1.0	-	
+Regular
+AP2023247000574	
+L28+L29 -
+409-AB-2
+NUTHI RAJU -
+SENSE
+07-Feb-2024 00:00	08-Feb-2024
+- Biometric	Subject to Offering
+	7	General (Semester)	
+ENG2001 - English for Professional Communication
+( Embedded Theory )
+2 0 0 0 2.0	-	
+Regular
+AP2023247000312	
+E2 -
+G11-AB-1
+Amar Wayal -
+VISH
+05-Feb-2024 00:00	06-Feb-2024
+- Biometric	Subject to Offering
+	8	General (Semester)	
+ENG2001 - English for Professional Communication
+( Embedded Lab )
+0 0 2 0 1.0	-	
+Regular
+AP2023247000467	
+L20+L21 -
+117-AB-2
+Jabeen Yasmeen -
+VISH
+08-Feb-2024 00:00	08-Feb-2024
+- Biometric	Subject to Offering
+	9	General (Semester)	
+MAT1002 - Applications of Differential and Difference Equations
+( Theory Only )
+4 0 0 0 4.0	-	
+Regular
+AP2023247000263	
+D2+TD2+TDD2 -
+421-AB-1
+Archana Tiwari -
+SAS
+05-Feb-2024 00:00	06-Feb-2024
+- Biometric	Subject to Offering
+	10	General (Semester)	
+STS1009 - Introduction to Quantitative, Logical and Verbal Ability
+( Theory Only )
+3 0 0 0 3.0	-	
+Regular
+AP2023247000392	
+F2+TFF2 -
+417-AB-1
+Prof.Ethnus Faculty-4 -
+VISH
+05-Feb-2024 00:00	06-Feb-2024
+- Biometric	Subject to Offering
+Total Number Of Credits: 22.0
+THEORY	Start	08:00	09:00	09:01	10:00	10:01	11:00	11:01	12:00	13:00	Lunch	14:00	14:01	15:00	15:01	16:00	16:01	17:00	18:00	19:00
+End	08:50	09:50	09:51	10:50	10:51	11:50	11:51	12:50	13:50	Lunch	14:50	14:51	15:50	15:51	16:50	16:51	17:50	18:50	19:50
+LAB	Start	08:00	08:50	08:51	10:00	10:01	10:50	10:51	12:00	12:50	Lunch	14:00	14:01	14:50	14:51	16:00	16:01	16:50	18:00	18:50
+End	08:50	09:40	09:41	10:50	10:51	11:40	11:41	12:50	13:30	Lunch	14:50	14:51	15:40	15:41	16:50	16:51	17:40	18:50	19:30
+TUE	THEORY	TF1	TA1	_	E1	STC2	D1	__	B1	___	Lunch	TA2-CHY1009-ETH-111-AB-2-ALL	____	E2-ENG2001-ETH-G11-AB-1-ALL	STC1	D2-MAT1002-TH-421-AB-1-ALL	_____	B2-ECE1003-ETH-135-AB-1-ALL	TF2	-
+LAB	L1	L2	-	L3	--	L4-CSE2005-ELA-119-AB-1-ALL	---	L5-CSE2005-ELA-119-AB-1-ALL	L6	Lunch	L31	----	L32	-----	L33	------	L34	L35-CHY1009-ELA-109-AB-2-ALL	L36-CHY1009-ELA-109-AB-2-ALL
+WED	THEORY	TCC1	E1	STA2	G1	TFF1	TBB1	_	TDD1	-	Lunch	E2-ENG2001-ETH-G11-AB-1-ALL	STA1	G2	TFF2-STS1009-TH-417-AB-1-ALL	TBB2	_____	TDD2-MAT1002-TH-421-AB-1-ALL	TCC2	-
+LAB	L7	L8	-	L9	--	L10	---	L11	L12	Lunch	L37	----	L38	-----	L39	------	L40	L41	L42
+THU	THEORY	TE1	C1	_	A1	__	F1	___	D1	____	Lunch	C2-CSE2005-ETH-409-AB-1-ALL	_____	A2-CHY1009-ETH-111-AB-2-ALL	______	F2-STS1009-TH-417-AB-1-ALL	_______	D2-MAT1002-TH-421-AB-1-ALL	TE2	-
+LAB	L13	L14	-	L15	--	L16	---	L17	L18	Lunch	L43	----	L44	-----	L45	------	L46	L47	L48
+FRI	THEORY	TAA1	TD1	_	B1	__	G1	TEE1	C1	___	Lunch	TD2-MAT1002-TH-421-AB-1-ALL	____	B2-ECE1003-ETH-135-AB-1-ALL	_____	G2	TEE2	C2-CSE2005-ETH-409-AB-1-ALL	TAA2	-
+LAB	L19	L20-ENG2001-ELA-117-AB-2-ALL	-	L21-ENG2001-ELA-117-AB-2-ALL	--	L22	---	L23	L24	Lunch	L49	----	L50	-----	L51	------	L52	L53	L54
+SAT	THEORY	TG1	TB1	_	TC1	__	A1	___	F1	____	Lunch	TB2-ECE1003-ETH-135-AB-1-ALL	_____	TC2-CSE2005-ETH-409-AB-1-ALL	______	A2-CHY1009-ETH-111-AB-2-ALL	_______	F2-STS1009-TH-417-AB-1-ALL	TG2	-
+LAB	L25	L26	-	L27	--	L28-ECE1003-ELA-409-AB-2-ALL	---	L29-ECE1003-ELA-409-AB-2-ALL	L30	Lunch	L55	----	L56	-----	L57	------	L58	L59	L60

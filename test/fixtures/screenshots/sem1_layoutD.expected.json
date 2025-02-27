@@ -3,9 +3,10 @@
     "sem1_layoutD.png"
   ],
   "layout": "D",
-  "whose": "user semester 1",
+  "whose": "user semester 1 (Fall 2023-24)",
   "transcribedBy": "Claude, by eye from the image, 2026-12-09",
-  "verified": false,
+  "verified": true,
+  "verifiedBy": "matches VTOP HTML test/fixtures/vtop/AP2023243_fall_2023-24 (check_fixtures_against_vtop.py, 2026-12-09)",
   "note": null,
   "conventions": "col = 0-based column after the day/THEORY-LAB label columns, Lunch included. start/end = real class time: header columns shown as hh:m1 are duplicates of hh:m0. Only registered (green) cells are listed.",
   "days": [

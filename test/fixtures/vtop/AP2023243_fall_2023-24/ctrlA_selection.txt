@@ -1,0 +1,161 @@
+
+ 
+
+23BCE8602 (STUDENT) 
+ Time Table
+Semester
+* Only Registered Semester
+Note:
+Students are required to generate the invoice and then proceed to pay the required course fee. Registration is confirmed only if status of the course is 'Registered and Approved' (in regular cases) or 'Registered, Invoice Generated, Fees Paid and Approved' (when there is a requirement for course fee payment).
+Tick the courses you want to pay for, then click Generate Invoice. The invoice will include only the selected courses.
+Select	Sl.No	Class Group	Course	L T P J C	Category	Course Option	Class Nbr	Slot -
+Venue	Faculty Details	Registered / Updated
+Date & Time	Attendance
+Date - Type	Status & Ref No
+	1	General (Semester)	
+CSE1012 - Problem Solving using Python
+( Embedded Theory )
+3 0 0 0 3.0	-	
+Regular
+AP2023243000483	
+G2+TGG2 -
+301-AB-1
+K N V P S Rajesh -
+SENSE
+12-Sep-2023 00:00	13-Sep-2023
+- Biometric	Subject to Offering
+	2	General (Semester)	
+CSE1012 - Problem Solving using Python
+( Embedded Lab )
+0 0 2 0 1.0	-	
+Regular
+AP2023243000377	
+L16+L17 -
+304-AB-1
+Prof.Gauranga Mandal -
+SCOPE
+12-Sep-2023 00:00	13-Sep-2023
+- Biometric	Subject to Offering
+	3	General (Semester)	
+ECE1002 - Fundamentals of Electrical and Electronics Engineering
+( Embedded Theory )
+3 0 0 0 3.0	-	
+Regular
+AP2023243000101	
+C2+TC2 -
+409-AB-1
+Khairnar Vikas Vishnu -
+SENSE
+12-Sep-2023 00:00	13-Sep-2023
+- Biometric	Subject to Offering
+	4	General (Semester)	
+ECE1002 - Fundamentals of Electrical and Electronics Engineering
+( Embedded Lab )
+0 0 2 0 1.0	-	
+Regular
+AP2023243000232	
+L4+L5 -
+219-A-AB-2
+MS.Y SOWNDARYA -
+SENSE
+12-Sep-2023 00:00	13-Sep-2023
+- Biometric	Subject to Offering
+	5	General (Semester)	
+ENG1002 - English for Effective Communication
+( Embedded Theory )
+2 0 0 0 2.0	-	
+Regular
+AP2023243000306	
+E2 -
+218-AB-2
+Tannistha Dasgupta -
+VISH
+18-Sep-2023 00:00	19-Sep-2023
+- Biometric	Subject to Offering
+	6	General (Semester)	
+ENG1002 - English for Effective Communication
+( Embedded Lab )
+0 0 2 0 1.0	-	
+Regular
+AP2023243000354	
+L2+L3 -
+117-CB
+Ann Mary George -
+VISH
+18-Sep-2023 00:00	19-Sep-2023
+- Biometric	Subject to Offering
+	7	General (Semester)	
+MAT1001 - Calculus for Engineers
+( Embedded Theory )
+3 0 0 0 3.0	-	
+Regular
+AP2023243000599	
+F2+TFF2 -
+G10-AB-1
+Sonali Kaushik -
+SAS
+12-Sep-2023 00:00	13-Sep-2023
+- Biometric	Subject to Offering
+	8	General (Semester)	
+MAT1001 - Calculus for Engineers
+( Embedded Lab )
+0 0 2 0 1.0	-	
+Regular
+AP2023243000767	
+L10+L11 -
+119-AB-1
+MS.M. VIJAYA LAKSHMI -
+SAS
+12-Sep-2023 00:00	13-Sep-2023
+- Biometric	Subject to Offering
+	9	General (Semester)	
+PHY1008 - Modern Physics
+( Embedded Theory )
+3 0 0 0 3.0	-	
+Regular
+AP2023243000174	
+A2+TA2 -
+134-AB-1
+Nagarjuna Neella -
+SAS
+12-Sep-2023 00:00	13-Sep-2023
+- Biometric	Subject to Offering
+	10	General (Semester)	
+PHY1008 - Modern Physics
+( Embedded Lab )
+0 0 2 0 1.0	-	
+Regular
+AP2023243000669	
+L20+L21 -
+120-AB-1
+Virendra Kumar Verma -
+SAS
+12-Sep-2023 00:00	13-Sep-2023
+- Biometric	Subject to Offering
+	11	General (Semester)	
+STS1004 - Introduction to Problem Solving
+( Theory Only )
+3 0 0 0 3.0	-	
+Regular
+AP2023243000808	
+B2+TB2 -
+419-AB-1
+Prof Sivalingam -
+VISH
+12-Sep-2023 00:00	13-Sep-2023
+- Biometric	Subject to Offering
+Total Number Of Credits: 22.0
+THEORY	Start	08:00	09:00	10:00	10:00	11:00	12:00	12:00	13:00	Lunch	14:00	14:00	15:00	15:00	16:00	16:00	17:00	18:00	19:00
+End	08:50	09:50	10:50	10:50	11:50	12:50	12:50	13:50	Lunch	14:50	14:50	15:50	15:50	16:50	16:50	17:50	18:50	19:50
+LAB	Start	08:00	08:50	10:00	10:00	10:50	12:00	12:00	12:50	Lunch	14:00	14:00	14:50	15:00	16:00	16:00	16:50	18:00	18:50
+End	08:50	09:40	10:50	10:50	11:40	12:50	12:50	13:30	Lunch	14:50	14:50	15:40	15:50	16:50	16:50	17:40	18:50	19:30
+TUE	THEORY	TAA1	C1	B1	---	D1	G1	-	-	Lunch	G2-CSE1012-ETH-301-AB-1-ALL	---	B2-STS1004-TH-419-AB-1-ALL	-	C2-ECE1002-ETH-409-AB-1-ALL	----	D2	TAA2	--
+LAB	L1	L2-ENG1002-ELA-117-CB-ALL	L3-ENG1002-ELA-117-CB-ALL	-	L4-ECE1002-ELA-219-A-AB-2-ALL	L5-ECE1002-ELA-219-A-AB-2-ALL	--	L6	Lunch	L31	-	L32	---	L33	--	L34	L35	L36
+WED	THEORY	TF1	B1	C1	---	A1	D1	-	-	Lunch	D2	---	C2-ECE1002-ETH-409-AB-1-ALL	-	A2-PHY1008-ETH-134-AB-1-ALL	----	B2-STS1004-TH-419-AB-1-ALL	TF2	--
+LAB	L7	L8	L9	-	L10-MAT1001-ELA-119-AB-1-ALL	L11-MAT1001-ELA-119-AB-1-ALL	--	L12	Lunch	L37	-	L38	---	L39	--	L40	L41	L42
+THU	THEORY	TG1	TD1	E1	SG1	F1	A1	-	-	Lunch	E2-ENG1002-ETH-218-AB-2-ALL	---	TD2	-	A2-PHY1008-ETH-134-AB-1-ALL	----	F2-MAT1001-ETH-G10-AB-1-ALL	TG2	--
+LAB	L13	L14	L15	-	L16-CSE1012-ELA-304-AB-1-ALL	L17-CSE1012-ELA-304-AB-1-ALL	--	L18	Lunch	L43	-	L44	---	L45	--	L46	L47	L48
+FRI	THEORY	TCC1	G1	F1	----	E1	TB1	-	-	Lunch	TB2-STS1004-TH-419-AB-1-ALL	---	E2-ENG1002-ETH-218-AB-2-ALL	SA2	F2-MAT1001-ETH-G10-AB-1-ALL	----	G2-CSE1012-ETH-301-AB-1-ALL	TCC2	--
+LAB	L19	L20-PHY1008-ELA-120-AB-1-ALL	L21-PHY1008-ELA-120-AB-1-ALL	-	L22	L23	--	L24	Lunch	L49	-	L50	---	L51	--	L52	L53	L54
+SAT	THEORY	TE1	TC1	TBB1	TGG1	TA1	TDD1	TFF1	-	Lunch	TDD2	TFF2-MAT1001-ETH-G10-AB-1-ALL	TC2-ECE1002-ETH-409-AB-1-ALL	-	TBB2	TGG2-CSE1012-ETH-301-AB-1-ALL	TA2-PHY1008-ETH-134-AB-1-ALL	TE2	--
+LAB	L25	L26	L27	-	L28	L29	--	L30	Lunch	L55	-	L56	---	L57	--	L58	L59	L60

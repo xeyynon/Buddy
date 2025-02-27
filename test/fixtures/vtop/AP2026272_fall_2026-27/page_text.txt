@@ -1,0 +1,45 @@
+☰
+ Quick Links 
+23BCE8602 (STUDENT) 
+ Time Table
+Semester
+* Only Registered Semester
+--Choose Semester--
+Winter Semester 2026-27
+Fall Semester 2026-27
+Short Summer Semester I 2025-26
+Winter Semester 2025-26
+Fall Semester 2025-26
+Short Summer Semester I 2024-25
+Winter Semester 2024-25
+Fall Semester 2024-25
+Winter Semester 2023-24 Freshers
+Fall Semester 2023-24 Freshers
+Note:
+Students are required to generate the invoice and then proceed to pay the required course fee. Registration is confirmed only if status of the course is 'Registered and Approved' (in regular cases) or 'Registered, Invoice Generated, Fees Paid and Approved' (when there is a requirement for course fee payment).
+Tick the courses you want to pay for, then click Generate Invoice. The invoice will include only the selected courses.
+Select	Sl.No	Class Group	Course	L T P J C	Category	Course Option	Class Nbr	Slot -
+Venue	Faculty Details	Registered / Updated
+Date & Time	Attendance
+Date - Type	Status & Ref No
+	1	General (Semester)	
+CAP4001 - Capstone
+( Project )
+	0 0 0 0 6.0	-	
+Regular
+	AP2026272001557	
+NILL -
+NIL-ONL
+	
+Project -
+SCOPE
+Project Title:
+Monitoring Low Earth Orbit Collision Risk via Open Real-time Conjunction Assessment
+
+Guide:
+Asish Kumar Dalai - SCOPE
+
+	05-Jul-2026 09:41	06-Jul-2026
+- Biometric	Registered, Invoice Generated, Approved by Academics and Faculty
+
+Total Number Of Credits: 6.0

@@ -1,0 +1,161 @@
+
+ 
+
+23BCE8602 (STUDENT) 
+ Time Table
+Semester
+* Only Registered Semester
+Note:
+Students are required to generate the invoice and then proceed to pay the required course fee. Registration is confirmed only if status of the course is 'Registered and Approved' (in regular cases) or 'Registered, Invoice Generated, Fees Paid and Approved' (when there is a requirement for course fee payment).
+Tick the courses you want to pay for, then click Generate Invoice. The invoice will include only the selected courses.
+Select	Sl.No	Class Group	Course	L T P J C	Category	Course Option	Class Nbr	Slot -
+Venue	Faculty Details	Registered / Updated
+Date & Time	Attendance
+Date - Type	Status & Ref No
+	1	General (Semester)	
+CSE2008 - Operating Systems
+( Embedded Theory )
+3 0 0 0 3.0	-	
+Regular
+AP2025262000993	
+B1+TB1 -
+213-CB
+Annapureddy V N Reddy -
+SCOPE
+12-Jul-2025 15:16	13-Jul-2025
+- Biometric	Registered and Approved
+	2	General (Semester)	
+CSE2008 - Operating Systems
+( Embedded Lab )
+0 0 2 0 1.0	-	
+Regular
+AP2025262001052	
+L33+L34 -
+115-AB-2
+Afzal Hussain Shahid -
+SCOPE
+12-Jul-2025 15:26	13-Jul-2025
+- Biometric	Registered and Approved
+	3	General (Semester)	
+CSE2025 - AWS Solution Architecture
+( Theory Only )
+3 0 0 0 3.0	-	
+Regular
+AP2025262001726	
+F1+TFF1 -
+502A-CB
+Prof Athithyan M -
+VISH
+19-Jul-2025 17:47	20-Jul-2025
+- Biometric	Registered and Approved
+	4	General (Semester)	
+CSE3003 - Computer Networks
+( Embedded Theory )
+3 0 0 0 3.0	-	
+Regular
+AP2025262001296	
+C1+TC1 -
+231-CB
+ANIL VITTHALRAO TURUKMANE -
+SCOPE
+12-Jul-2025 14:42	13-Jul-2025
+- Biometric	Registered and Approved
+	5	General (Semester)	
+CSE3003 - Computer Networks
+( Embedded Lab )
+0 0 2 0 1.0	-	
+Regular
+AP2025262001339	
+L37+L38 -
+102-CB
+PALADUGU TANUSHA -
+SCOPE
+12-Jul-2025 14:42	13-Jul-2025
+- Biometric	Registered and Approved
+	6	General (Semester)	
+CSE3004 - Design and Analysis of Algorithms
+( Embedded Theory )
+3 0 0 0 3.0	-	
+Regular
+AP2025262001009	
+D1+TD1 -
+216-CB
+Kailash Chandra Mishra -
+SCOPE
+12-Jul-2025 14:40	13-Jul-2025
+- Biometric	Registered and Approved
+	7	General (Semester)	
+CSE3004 - Design and Analysis of Algorithms
+( Embedded Lab )
+0 0 2 0 1.0	-	
+Regular
+AP2025262001075	
+L49+L50 -
+502B-CB
+Somya Ranjan Sahoo -
+SCOPE
+12-Jul-2025 14:40	13-Jul-2025
+- Biometric	Registered and Approved
+	8	General (Semester)	
+FRL1005 - German for Beginners
+( Theory Only )
+2 0 0 0 2.0	-	
+Regular
+AP2025262000449	
+F2 -
+519-CB
+Gaurav Sonik -
+VISH
+12-Jul-2025 15:24	13-Jul-2025
+- Biometric	Registered and Approved
+	9	General (Semester)	
+INC2001 - IDS Inc. - Certified Blockchain Developer
+( Project )
+0 0 0 0 2.0	-	
+Regular
+AP2025262001864	
+NILL -
+NIL-ONL
+NIL -
+SE
+18-Jul-2025 16:43	19-Jul-2025
+- Biometric	Registered and Approved
+	10	General (Semester)	
+LIB2003 - Geography of Asia and Sub-Saharan Africa
+( Theory Only )
+3 0 0 0 3.0	-	
+Regular
+AP2025262000063	
+E1+TE1 -
+312-AB-2
+Sajad Nabi Dar -
+VISH
+19-Jul-2025 17:48	20-Jul-2025
+- Biometric	Registered and Approved
+	11	General (Semester)	
+STS3007 - Advanced Competitive Coding - I
+( Theory Only )
+3 0 0 0 3.0	-	
+Regular
+AP2025262000326	
+A1+TA1 -
+303-CB
+PRADEEP B -
+VISH
+12-Jul-2025 15:19	13-Jul-2025
+- Biometric	Registered and Approved
+Total Number Of Credits: 25.0
+THEORY	Start	08:00	09:00	09:01	10:00	10:01	11:00	11:01	12:00	12:01	13:00	Lunch	14:00	14:01	15:00	15:01	16:00	16:01	17:00	17:01	18:00	19:00
+End	08:50	09:50	09:51	10:50	10:51	11:50	11:51	12:50	12:51	13:50	Lunch	14:50	14:51	15:50	15:51	16:50	16:51	17:50	17:51	18:50	19:30
+LAB	Start	08:00	09:00	09:01	09:50	09:51	11:00	11:01	11:50	11:51	12:40	Lunch	14:00	14:01	14:50	14:51	16:00	16:01	16:50	16:51	18:00	18:50
+End	08:50	09:50	09:51	10:40	10:41	11:50	11:51	12:40	12:41	13:30	Lunch	14:50	14:51	15:40	15:41	16:50	16:51	17:40	17:41	18:50	19:30
+TUE	THEORY	TFF1-CSE2025-TH-502A-CB-ALL	A1-STS3007-TH-303-CB-ALL	-	B1-CSE2008-ETH-213-CB-ALL	-	TC1-CSE3003-ETH-231-CB-ALL	G1	D1-CSE3004-ETH-216-CB-ALL	-	-	Lunch	F2-FRL1005-TH-519-CB-ALL	-	A2	-	B2	-	TC2	G2	TDD2	-
+LAB	L1	L2	--	L3	--	L4	--	L5	--	L6	Lunch	L31	--	L32	--	L33-CSE2008-ELA-115-AB-2-ALL	--	L34-CSE2008-ELA-115-AB-2-ALL	--	L35	L36
+WED	THEORY	TGG1	D1-CSE3004-ETH-216-CB-ALL	-	F1-CSE2025-TH-502A-CB-ALL	-	E1-LIB2003-TH-312-AB-2-ALL	SC2	B1-CSE2008-ETH-213-CB-ALL	-	-	Lunch	D2	-	TF2	G2	E2	SC1	B2	-	TCC2	-
+LAB	L7	L8	--	L9	--	L10	--	L11	--	L12	Lunch	L37-CSE3003-ELA-102-CB-ALL	--	L38-CSE3003-ELA-102-CB-ALL	--	L39	--	L40	--	L41	L42
+THU	THEORY	TEE1	C1-CSE3003-ETH-231-CB-ALL	-	TD1-CSE3004-ETH-216-CB-ALL	TG1	TAA1	ECS	TBB1	CLUB	-	Lunch	TE2	SE1	C2	-	A2	-	TD2	TG2	TGG2	-
+LAB	L13	L14	--	L15	--	L16	--	L17	--	L18	Lunch	L43	--	L44	--	L45	--	L46	--	L47	L48
+FRI	THEORY	TCC1	TB1-CSE2008-ETH-213-CB-ALL	-	TA1-STS3007-TH-303-CB-ALL	-	F1-CSE2025-TH-502A-CB-ALL	-	TE1-LIB2003-TH-312-AB-2-ALL	SD2	-	Lunch	C2	-	TB2	-	TA2	-	F2-FRL1005-TH-519-CB-ALL	-	TEE2	-
+LAB	L19	L20	--	L21	--	L22	--	L23	--	L24	Lunch	L49-CSE3004-ELA-502B-CB-ALL	--	L50-CSE3004-ELA-502B-CB-ALL	--	L51	--	L52	--	L53	L54
+SAT	THEORY	TDD1	E1-LIB2003-TH-312-AB-2-ALL	SE2	C1-CSE3003-ETH-231-CB-ALL	-	TF1	G1	A1-STS3007-TH-303-CB-ALL	-	-	Lunch	D2	-	E2	SD1	TAA2	ECS	TBB2	CLUB	TFF2	-
+LAB	L25	L26	--	L27	--	L28	--	L29	--	L30	Lunch	L55	--	L56	--	L57	--	L58	--	L59	L60
