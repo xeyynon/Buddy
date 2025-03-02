@@ -1,0 +1,379 @@
+{
+  "campus": "VIT-AP",
+  "semester": "Fall Semester 2025-26",
+  "columns": [
+    {
+      "theory": "08:00-08:50",
+      "theoryDuplicate": false,
+      "lab": "08:00-08:50",
+      "labDuplicate": false
+    },
+    {
+      "theory": "09:00-09:50",
+      "theoryDuplicate": false,
+      "lab": "09:00-09:50",
+      "labDuplicate": false
+    },
+    {
+      "theory": "09:00-09:50",
+      "theoryDuplicate": true,
+      "lab": "09:00-09:50",
+      "labDuplicate": true
+    },
+    {
+      "theory": "10:00-10:50",
+      "theoryDuplicate": false,
+      "lab": "09:50-10:40",
+      "labDuplicate": false
+    },
+    {
+      "theory": "10:00-10:50",
+      "theoryDuplicate": true,
+      "lab": "09:50-10:40",
+      "labDuplicate": true
+    },
+    {
+      "theory": "11:00-11:50",
+      "theoryDuplicate": false,
+      "lab": "11:00-11:50",
+      "labDuplicate": false
+    },
+    {
+      "theory": "11:00-11:50",
+      "theoryDuplicate": true,
+      "lab": "11:00-11:50",
+      "labDuplicate": true
+    },
+    {
+      "theory": "12:00-12:50",
+      "theoryDuplicate": false,
+      "lab": "11:50-12:40",
+      "labDuplicate": false
+    },
+    {
+      "theory": "12:00-12:50",
+      "theoryDuplicate": true,
+      "lab": "11:50-12:40",
+      "labDuplicate": true
+    },
+    {
+      "theory": "13:00-13:50",
+      "theoryDuplicate": false,
+      "lab": "12:40-13:30",
+      "labDuplicate": false
+    },
+    {
+      "theory": null,
+      "theoryDuplicate": false,
+      "lab": null,
+      "labDuplicate": false
+    },
+    {
+      "theory": "14:00-14:50",
+      "theoryDuplicate": false,
+      "lab": "14:00-14:50",
+      "labDuplicate": false
+    },
+    {
+      "theory": "14:00-14:50",
+      "theoryDuplicate": true,
+      "lab": "14:00-14:50",
+      "labDuplicate": true
+    },
+    {
+      "theory": "15:00-15:50",
+      "theoryDuplicate": false,
+      "lab": "14:50-15:40",
+      "labDuplicate": false
+    },
+    {
+      "theory": "15:00-15:50",
+      "theoryDuplicate": true,
+      "lab": "14:50-15:40",
+      "labDuplicate": true
+    },
+    {
+      "theory": "16:00-16:50",
+      "theoryDuplicate": false,
+      "lab": "16:00-16:50",
+      "labDuplicate": false
+    },
+    {
+      "theory": "16:00-16:50",
+      "theoryDuplicate": true,
+      "lab": "16:00-16:50",
+      "labDuplicate": true
+    },
+    {
+      "theory": "17:00-17:50",
+      "theoryDuplicate": false,
+      "lab": "16:50-17:40",
+      "labDuplicate": false
+    },
+    {
+      "theory": "17:00-17:50",
+      "theoryDuplicate": true,
+      "lab": "16:50-17:40",
+      "labDuplicate": true
+    },
+    {
+      "theory": "18:00-18:50",
+      "theoryDuplicate": false,
+      "lab": "18:00-18:50",
+      "labDuplicate": false
+    },
+    {
+      "theory": "19:00-19:30",
+      "theoryDuplicate": false,
+      "lab": "18:50-19:30",
+      "labDuplicate": false
+    }
+  ],
+  "days": [
+    {
+      "weekday": 2,
+      "theory": [
+        "TFF1",
+        "A1",
+        null,
+        "B1",
+        null,
+        "TC1",
+        "G1",
+        "D1",
+        null,
+        null,
+        null,
+        "F2",
+        null,
+        "A2",
+        null,
+        "B2",
+        null,
+        "TC2",
+        "G2",
+        "TDD2",
+        null
+      ],
+      "lab": [
+        "L1",
+        "L2",
+        null,
+        "L3",
+        null,
+        "L4",
+        null,
+        "L5",
+        null,
+        "L6",
+        null,
+        "L31",
+        null,
+        "L32",
+        null,
+        "L33",
+        null,
+        "L34",
+        null,
+        "L35",
+        "L36"
+      ]
+    },
+    {
+      "weekday": 3,
+      "theory": [
+        "TGG1",
+        "D1",
+        null,
+        "F1",
+        null,
+        "E1",
+        "SC2",
+        "B1",
+        null,
+        null,
+        null,
+        "D2",
+        null,
+        "TF2",
+        "G2",
+        "E2",
+        "SC1",
+        "B2",
+        null,
+        "TCC2",
+        null
+      ],
+      "lab": [
+        "L7",
+        "L8",
+        null,
+        "L9",
+        null,
+        "L10",
+        null,
+        "L11",
+        null,
+        "L12",
+        null,
+        "L37",
+        null,
+        "L38",
+        null,
+        "L39",
+        null,
+        "L40",
+        null,
+        "L41",
+        "L42"
+      ]
+    },
+    {
+      "weekday": 4,
+      "theory": [
+        "TEE1",
+        "C1",
+        null,
+        "TD1",
+        "TG1",
+        "TAA1",
+        "ECS",
+        "TBB1",
+        "CLUB",
+        null,
+        null,
+        "TE2",
+        "SE1",
+        "C2",
+        null,
+        "A2",
+        null,
+        "TD2",
+        "TG2",
+        "TGG2",
+        null
+      ],
+      "lab": [
+        "L13",
+        "L14",
+        null,
+        "L15",
+        null,
+        "L16",
+        null,
+        "L17",
+        null,
+        "L18",
+        null,
+        "L43",
+        null,
+        "L44",
+        null,
+        "L45",
+        null,
+        "L46",
+        null,
+        "L47",
+        "L48"
+      ]
+    },
+    {
+      "weekday": 5,
+      "theory": [
+        "TCC1",
+        "TB1",
+        null,
+        "TA1",
+        null,
+        "F1",
+        null,
+        "TE1",
+        "SD2",
+        null,
+        null,
+        "C2",
+        null,
+        "TB2",
+        null,
+        "TA2",
+        null,
+        "F2",
+        null,
+        "TEE2",
+        null
+      ],
+      "lab": [
+        "L19",
+        "L20",
+        null,
+        "L21",
+        null,
+        "L22",
+        null,
+        "L23",
+        null,
+        "L24",
+        null,
+        "L49",
+        null,
+        "L50",
+        null,
+        "L51",
+        null,
+        "L52",
+        null,
+        "L53",
+        "L54"
+      ]
+    },
+    {
+      "weekday": 6,
+      "theory": [
+        "TDD1",
+        "E1",
+        "SE2",
+        "C1",
+        null,
+        "TF1",
+        "G1",
+        "A1",
+        null,
+        null,
+        null,
+        "D2",
+        null,
+        "E2",
+        "SD1",
+        "TAA2",
+        "ECS",
+        "TBB2",
+        "CLUB",
+        "TFF2",
+        null
+      ],
+      "lab": [
+        "L25",
+        "L26",
+        null,
+        "L27",
+        null,
+        "L28",
+        null,
+        "L29",
+        null,
+        "L30",
+        null,
+        "L55",
+        null,
+        "L56",
+        null,
+        "L57",
+        null,
+        "L58",
+        null,
+        "L59",
+        "L60"
+      ]
+    }
+  ]
+}
