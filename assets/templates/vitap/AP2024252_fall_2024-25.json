@@ -1,0 +1,347 @@
+{
+  "campus": "VIT-AP",
+  "semester": "Fall Semester 2024-25",
+  "columns": [
+    {
+      "theory": "08:00-08:50",
+      "theoryDuplicate": false,
+      "lab": "08:00-08:50",
+      "labDuplicate": false
+    },
+    {
+      "theory": "09:00-09:50",
+      "theoryDuplicate": false,
+      "lab": "09:00-09:50",
+      "labDuplicate": false
+    },
+    {
+      "theory": "10:00-10:50",
+      "theoryDuplicate": false,
+      "lab": "09:50-10:40",
+      "labDuplicate": false
+    },
+    {
+      "theory": "10:00-10:50",
+      "theoryDuplicate": true,
+      "lab": "09:50-10:40",
+      "labDuplicate": true
+    },
+    {
+      "theory": "11:00-11:50",
+      "theoryDuplicate": false,
+      "lab": "11:00-11:50",
+      "labDuplicate": false
+    },
+    {
+      "theory": "11:00-11:50",
+      "theoryDuplicate": true,
+      "lab": "11:00-11:50",
+      "labDuplicate": true
+    },
+    {
+      "theory": "12:00-12:50",
+      "theoryDuplicate": false,
+      "lab": "11:50-12:40",
+      "labDuplicate": false
+    },
+    {
+      "theory": "12:00-12:50",
+      "theoryDuplicate": true,
+      "lab": "11:50-12:40",
+      "labDuplicate": true
+    },
+    {
+      "theory": "13:00-13:50",
+      "theoryDuplicate": false,
+      "lab": "12:50-13:30",
+      "labDuplicate": false
+    },
+    {
+      "theory": null,
+      "theoryDuplicate": false,
+      "lab": null,
+      "labDuplicate": false
+    },
+    {
+      "theory": "14:00-14:50",
+      "theoryDuplicate": false,
+      "lab": "14:00-14:50",
+      "labDuplicate": false
+    },
+    {
+      "theory": "14:00-14:50",
+      "theoryDuplicate": true,
+      "lab": "14:00-14:50",
+      "labDuplicate": true
+    },
+    {
+      "theory": "15:00-15:50",
+      "theoryDuplicate": false,
+      "lab": "14:50-15:40",
+      "labDuplicate": false
+    },
+    {
+      "theory": "16:00-16:50",
+      "theoryDuplicate": false,
+      "lab": "16:00-16:50",
+      "labDuplicate": false
+    },
+    {
+      "theory": "16:00-16:50",
+      "theoryDuplicate": true,
+      "lab": "16:00-16:50",
+      "labDuplicate": true
+    },
+    {
+      "theory": "17:00-17:50",
+      "theoryDuplicate": false,
+      "lab": "16:50-17:40",
+      "labDuplicate": false
+    },
+    {
+      "theory": "17:00-17:50",
+      "theoryDuplicate": true,
+      "lab": "16:50-17:40",
+      "labDuplicate": true
+    },
+    {
+      "theory": "18:00-18:50",
+      "theoryDuplicate": false,
+      "lab": "18:00-18:50",
+      "labDuplicate": false
+    },
+    {
+      "theory": "19:00-19:50",
+      "theoryDuplicate": false,
+      "lab": "18:50-19:30",
+      "labDuplicate": false
+    }
+  ],
+  "days": [
+    {
+      "weekday": 2,
+      "theory": [
+        "TEE1",
+        "A1",
+        "B1",
+        null,
+        "C1",
+        null,
+        "D1",
+        null,
+        null,
+        null,
+        "E2",
+        "SE1",
+        "A2",
+        "TBB2",
+        "G2",
+        "C2",
+        null,
+        "TDD2",
+        null
+      ],
+      "lab": [
+        "L1",
+        "L2",
+        "L3",
+        null,
+        "L4",
+        null,
+        "L5",
+        null,
+        "L6",
+        null,
+        "L31",
+        null,
+        "L32",
+        "L33",
+        null,
+        "L34",
+        null,
+        "L35",
+        "L36"
+      ]
+    },
+    {
+      "weekday": 3,
+      "theory": [
+        "TG1",
+        "D1",
+        "F1",
+        null,
+        "E1",
+        null,
+        "B1",
+        null,
+        null,
+        null,
+        "E2",
+        "SC1",
+        "D2",
+        "F2",
+        null,
+        "B2",
+        null,
+        "TCC2",
+        null
+      ],
+      "lab": [
+        "L7",
+        "L8",
+        "L9",
+        null,
+        "L10",
+        null,
+        "L11",
+        null,
+        "L12",
+        null,
+        "L37",
+        null,
+        "L38",
+        "L39",
+        null,
+        "L40",
+        null,
+        "L41",
+        "L42"
+      ]
+    },
+    {
+      "weekday": 4,
+      "theory": [
+        "TF1",
+        "TC1",
+        "TD1",
+        null,
+        "TA1",
+        null,
+        "TFF1",
+        "CLUBS/ECS",
+        null,
+        null,
+        "B2",
+        null,
+        "F2",
+        "TD2",
+        null,
+        "TA2",
+        null,
+        "TG2",
+        null
+      ],
+      "lab": [
+        "L13",
+        "L14",
+        "L15",
+        null,
+        "L16",
+        null,
+        "L17",
+        null,
+        "L18",
+        null,
+        "L43",
+        null,
+        "L44",
+        "L45",
+        null,
+        "L46",
+        null,
+        "L47",
+        "L48"
+      ]
+    },
+    {
+      "weekday": 5,
+      "theory": [
+        "TCC1",
+        "TB1",
+        "TAA1",
+        "G1",
+        "TE1",
+        null,
+        "F1",
+        null,
+        null,
+        null,
+        "C2",
+        null,
+        "TB2",
+        "TAA2",
+        "G2",
+        "TE2",
+        "SD1",
+        "TF2",
+        null
+      ],
+      "lab": [
+        "L19",
+        "L20",
+        "L21",
+        null,
+        "L22",
+        null,
+        "L23",
+        null,
+        "L24",
+        null,
+        "L49",
+        null,
+        "L50",
+        "L51",
+        null,
+        "L52",
+        null,
+        "L53",
+        "L54"
+      ]
+    },
+    {
+      "weekday": 6,
+      "theory": [
+        "TDD1",
+        "C1",
+        "A1",
+        null,
+        "TBB1",
+        "G1",
+        "E1",
+        null,
+        null,
+        null,
+        "D2",
+        null,
+        "TC2",
+        "A2",
+        null,
+        "SF1",
+        "CLUBS/ECS",
+        "TEE2",
+        null
+      ],
+      "lab": [
+        "L25",
+        "L26",
+        "L27",
+        null,
+        "L28",
+        null,
+        "L29",
+        null,
+        "L30",
+        null,
+        "L55",
+        null,
+        "L56",
+        "L57",
+        null,
+        "L58",
+        null,
+        "L59",
+        "L60"
+      ]
+    }
+  ]
+}
