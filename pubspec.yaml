@@ -69,6 +69,8 @@ flutter:
     - assets/images/
     - assets/files/
     - assets/files/final_timetable.json
+    # Reference slot templates derived from verified VTOP captures (DEC-014).
+    - assets/templates/vitap/
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see
