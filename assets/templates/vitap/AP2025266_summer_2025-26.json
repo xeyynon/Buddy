@@ -1,0 +1,248 @@
+{
+  "campus": "VIT-AP",
+  "semester": "Short Summer Semester I 2025-26",
+  "columns": [
+    {
+      "theory": "09:00-09:50",
+      "theoryDuplicate": false,
+      "lab": "09:00-09:50",
+      "labDuplicate": false
+    },
+    {
+      "theory": "10:00-10:50",
+      "theoryDuplicate": false,
+      "lab": "09:50-10:40",
+      "labDuplicate": false
+    },
+    {
+      "theory": "11:00-11:50",
+      "theoryDuplicate": false,
+      "lab": "11:00-11:50",
+      "labDuplicate": false
+    },
+    {
+      "theory": "12:00-12:50",
+      "theoryDuplicate": false,
+      "lab": "11:50-12:40",
+      "labDuplicate": false
+    },
+    {
+      "theory": null,
+      "theoryDuplicate": false,
+      "lab": null,
+      "labDuplicate": false
+    },
+    {
+      "theory": "14:00-14:50",
+      "theoryDuplicate": false,
+      "lab": "14:00-14:50",
+      "labDuplicate": false
+    },
+    {
+      "theory": "15:00-15:50",
+      "theoryDuplicate": false,
+      "lab": "14:50-15:40",
+      "labDuplicate": false
+    },
+    {
+      "theory": "16:00-16:50",
+      "theoryDuplicate": false,
+      "lab": "16:00-16:50",
+      "labDuplicate": false
+    },
+    {
+      "theory": "17:00-17:50",
+      "theoryDuplicate": false,
+      "lab": "16:50-17:40",
+      "labDuplicate": false
+    },
+    {
+      "theory": "18:00-18:50",
+      "theoryDuplicate": false,
+      "lab": "18:00-18:50",
+      "labDuplicate": false
+    },
+    {
+      "theory": "19:00-19:50",
+      "theoryDuplicate": false,
+      "lab": "18:50-19:30",
+      "labDuplicate": false
+    }
+  ],
+  "days": [
+    {
+      "weekday": 1,
+      "theory": [
+        "TAA",
+        "TAA1",
+        "TBB",
+        "TBB1",
+        null,
+        "TCC",
+        "TCC1",
+        "TD",
+        "TD1",
+        null,
+        null
+      ],
+      "lab": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        null,
+        "L25",
+        "L26",
+        "L27",
+        "L28",
+        "L49",
+        "L50"
+      ]
+    },
+    {
+      "weekday": 2,
+      "theory": [
+        "TC",
+        "TC1",
+        "TA",
+        "TA1",
+        null,
+        "TB",
+        "TB1",
+        "D",
+        "D1",
+        null,
+        null
+      ],
+      "lab": [
+        "L5",
+        "L6",
+        "L7",
+        "L8",
+        null,
+        "L29",
+        "L30",
+        "L31",
+        "L32",
+        "L51",
+        "L52"
+      ]
+    },
+    {
+      "weekday": 3,
+      "theory": [
+        "B",
+        "B1",
+        "A",
+        "A1",
+        null,
+        "C",
+        "C1",
+        "D",
+        "D1",
+        null,
+        null
+      ],
+      "lab": [
+        "L9",
+        "L10",
+        "L11",
+        "L12",
+        null,
+        "L33",
+        "L34",
+        "L35",
+        "L36",
+        "L53",
+        "L54"
+      ]
+    },
+    {
+      "weekday": 4,
+      "theory": [
+        "C",
+        "C1",
+        "B",
+        "B1",
+        null,
+        "A",
+        "A1",
+        "D",
+        "D1",
+        null,
+        null
+      ],
+      "lab": [
+        "L13",
+        "L14",
+        "L15",
+        "L16",
+        null,
+        "L37",
+        "L38",
+        "L39",
+        "L40",
+        "L55",
+        "L56"
+      ]
+    },
+    {
+      "weekday": 5,
+      "theory": [
+        "TA",
+        "TA1",
+        "TC",
+        "TC1",
+        null,
+        "TB",
+        "TB1",
+        "D",
+        "D1",
+        null,
+        null
+      ],
+      "lab": [
+        "L17",
+        "L18",
+        "L19",
+        "L20",
+        null,
+        "L41",
+        "L42",
+        "L43",
+        "L44",
+        "L57",
+        "L58"
+      ]
+    },
+    {
+      "weekday": 6,
+      "theory": [
+        "TBB",
+        "TBB1",
+        "TCC",
+        "TCC1",
+        null,
+        "TAA",
+        "TAA1",
+        "TD",
+        "TD1",
+        null,
+        null
+      ],
+      "lab": [
+        "L21",
+        "L22",
+        "L23",
+        "L24",
+        null,
+        "L45",
+        "L46",
+        "L47",
+        "L48",
+        "L59",
+        "L60"
+      ]
+    }
+  ]
+}
