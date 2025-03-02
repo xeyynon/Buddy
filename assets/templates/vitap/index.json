@@ -1,0 +1,34 @@
+[
+  {
+    "file": "AP2023243_fall_2023-24.json",
+    "semester": "Fall Semester 2023-24 Freshers"
+  },
+  {
+    "file": "AP2023247_winter_2023-24.json",
+    "semester": "Winter Semester 2023-24 Freshers"
+  },
+  {
+    "file": "AP2024252_fall_2024-25.json",
+    "semester": "Fall Semester 2024-25"
+  },
+  {
+    "file": "AP2024254_winter_2024-25.json",
+    "semester": "Winter Semester 2024-25"
+  },
+  {
+    "file": "AP2024257_summer_2024-25.json",
+    "semester": "Short Summer Semester I 2024-25"
+  },
+  {
+    "file": "AP2025262_fall_2025-26.json",
+    "semester": "Fall Semester 2025-26"
+  },
+  {
+    "file": "AP2025264_winter_2025-26.json",
+    "semester": "Winter Semester 2025-26"
+  },
+  {
+    "file": "AP2025266_summer_2025-26.json",
+    "semester": "Short Summer Semester I 2025-26"
+  }
+]
