@@ -40,3 +40,10 @@ const gridSemesters = {
   'AP2025264_winter_2025-26': 'sem6',
   'AP2025266_summer_2025-26': 'summer 2025-26',
 };
+
+/// The best copy text for a capture folder: the Ctrl+A copy, or the page text
+/// for semesters captured without one.
+String text(String folder) {
+  final f = File('$vtopDir/$folder/ctrlA_selection.txt');
+  return (f.existsSync() ? f : File('$vtopDir/$folder/page_text.txt')).readAsStringSync();
+}
