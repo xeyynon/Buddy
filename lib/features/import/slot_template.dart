@@ -90,6 +90,7 @@ class SlotTemplate {
   SlotTemplate({
     required this.campus,
     required this.semester,
+    this.semesterId,
     required List<GridColumn> columns,
     required List<TemplateDay> days,
   })  : columns = List.unmodifiable(columns),
@@ -101,6 +102,10 @@ class SlotTemplate {
 
   /// As VTOP names it, e.g. "Winter Semester 2025-26"; null when unknown.
   final String? semester;
+
+  /// VTOP's semester id, e.g. `AP2025264` (also the first 9 characters of every
+  /// class number in that semester); null when unknown.
+  final String? semesterId;
   final List<GridColumn> columns;
 
   /// In grid order (top to bottom).
@@ -118,7 +123,8 @@ class SlotTemplate {
 
   /// Builds a template from a grid. Throws [TemplateException] with a reason a
   /// person can act on if the grid is not a usable VTOP timetable grid.
-  factory SlotTemplate.fromRawGrid(RawGrid grid, {String campus = 'VIT-AP', String? semester}) {
+  factory SlotTemplate.fromRawGrid(RawGrid grid,
+      {String campus = 'VIT-AP', String? semester, String? semesterId}) {
     final n = grid.theoryStart.length;
     if (n == 0) throw TemplateException('The grid has no columns.');
     for (final (name, row) in [
@@ -194,12 +200,6 @@ class SlotTemplate {
         ),
     ];
 
-    String? slotOf(String raw) => switch (classifyCell(raw)) {
-          EmptyCell() || LunchCell() => null,
-          SlotCell(:final slot) => slot,
-          RegisteredCell(:final slot) => slot,
-        };
-
     final days = <TemplateDay>[];
     for (final d in grid.days) {
       final weekday = dayLabels[d.label.trim().toUpperCase()];
@@ -209,10 +209,11 @@ class SlotTemplate {
           throw TemplateException('${d.label} $name row has ${row.length} cells, expected $n.');
         }
       }
-      days.add(TemplateDay(weekday, [for (final c in d.theory) slotOf(c)],
-          [for (final c in d.lab) slotOf(c)]));
+      days.add(TemplateDay(weekday, [for (final c in d.theory) slotOfCell(c)],
+          [for (final c in d.lab) slotOfCell(c)]));
     }
-    return SlotTemplate(campus: campus, semester: semester, columns: columns, days: days);
+    return SlotTemplate(
+        campus: campus, semester: semester, semesterId: semesterId, columns: columns, days: days);
   }
 
   void _validate() {
@@ -234,6 +235,39 @@ class SlotTemplate {
       }
     }
   }
+
+  /// The slot name a grid cell shows, or null for empty / lunch.
+  static String? slotOfCell(String raw) => switch (classifyCell(raw)) {
+        EmptyCell() || LunchCell() => null,
+        SlotCell(:final slot) => slot,
+        RegisteredCell(:final slot) => slot,
+      };
+
+  /// True when [grid]'s day rows show exactly this template's slots in the same
+  /// days, columns and positions. Ignores the grid's header times, so it also
+  /// works for a grid whose class-time rows are missing.
+  bool matchesLayoutOf(RawGrid grid) {
+    if (grid.days.length != days.length) return false;
+    for (var i = 0; i < days.length; i++) {
+      final g = grid.days[i];
+      final t = days[i];
+      if (dayLabels[g.label.trim().toUpperCase()] != t.weekday) return false;
+      if (g.theory.length != columns.length || g.lab.length != columns.length) return false;
+      for (var c = 0; c < columns.length; c++) {
+        if (slotOfCell(g.theory[c]) != t.theory[c] || slotOfCell(g.lab[c]) != t.lab[c]) {
+          return false;
+        }
+      }
+    }
+    return true;
+  }
+
+  /// Columns whose real class time differs from [other] (same column count assumed).
+  List<(SessionKind, int)> timeDifferences(SlotTemplate other) => [
+        for (var i = 0; i < columns.length && i < other.columns.length; i++)
+          for (final kind in SessionKind.values)
+            if (columns[i].timeFor(kind) != other.columns[i].timeFor(kind)) (kind, i),
+      ];
 
   List<int> get weekdays => [for (final d in days) d.weekday];
 
@@ -271,6 +305,7 @@ class SlotTemplate {
   Map<String, Object?> toJson() => {
         'campus': campus,
         'semester': semester,
+        if (semesterId != null) 'semesterId': semesterId,
         'columns': [
           for (final c in columns)
             {
@@ -317,9 +352,14 @@ class SlotTemplate {
     if (semester != null && semester is! String) {
       throw TemplateException('Template field "semester" is not text.');
     }
+    final semesterId = json['semesterId'];
+    if (semesterId != null && semesterId is! String) {
+      throw TemplateException('Template field "semesterId" is not text.');
+    }
     return SlotTemplate(
       campus: field<String>(json, 'campus'),
       semester: semester as String?,
+      semesterId: semesterId as String?,
       columns: [
         for (final c in field<List>(json, 'columns'))
           if (c is! Map)
@@ -347,6 +387,7 @@ class SlotTemplate {
     if (other is! SlotTemplate ||
         other.campus != campus ||
         other.semester != semester ||
+        other.semesterId != semesterId ||
         other.columns.length != columns.length ||
         other.days.length != days.length) {
       return false;

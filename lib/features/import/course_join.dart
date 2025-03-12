@@ -20,11 +20,35 @@ class JoinedCell {
   final CourseEntry? course;
 }
 
+/// One disagreement between the course list and the grid.
+sealed class CourseIssue {
+  const CourseIssue(this.message);
+  final String message;
+}
+
+/// A grid cell with no course-list row, or with a different room.
+class CellIssue extends CourseIssue {
+  const CellIssue(super.message, this.dayLabel, this.kind, this.column);
+  final String dayLabel;
+  final SessionKind kind;
+  final int column;
+}
+
+/// A course-list row whose slot the grid does not show.
+class MissingSlotIssue extends CourseIssue {
+  const MissingSlotIssue(super.message, this.entry, this.slot);
+  final CourseEntry entry;
+  final String slot;
+}
+
 class CourseCheck {
-  CourseCheck(List<JoinedCell> cells, List<CourseEntry> withoutClasses, List<String> warnings)
+  CourseCheck(List<JoinedCell> cells, List<CourseEntry> withoutClasses, List<CourseIssue> issues)
       : cells = List.unmodifiable(cells),
         withoutClasses = List.unmodifiable(withoutClasses),
-        warnings = List.unmodifiable(warnings);
+        issues = List.unmodifiable(issues),
+        warnings = List.unmodifiable([for (final i in issues) i.message]);
+
+  final List<CourseIssue> issues;
 
   /// Every registered grid cell in grid order, with its course row when found.
   final List<JoinedCell> cells;
@@ -40,7 +64,7 @@ class CourseCheck {
 /// then venue) and checks both directions. Never throws.
 CourseCheck checkCourses(RawGrid grid, List<CourseEntry> entries) {
   final cells = <JoinedCell>[];
-  final warnings = <String>[];
+  final issues = <CourseIssue>[];
 
   for (final d in grid.days) {
     for (final (kind, row) in [(SessionKind.theory, d.theory), (SessionKind.lab, d.lab)]) {
@@ -53,11 +77,15 @@ CourseCheck checkCourses(RawGrid grid, List<CourseEntry> entries) {
         final byVenue = bySlot.where((e) => e.venue == c.venue).toList();
         final match = byVenue.isNotEmpty ? byVenue.first : (bySlot.isNotEmpty ? bySlot.first : null);
         if (match == null) {
-          warnings.add('${d.label}: ${c.slot} ${c.courseCode} in ${c.venue} is in the grid '
-              'but not in the course list.');
+          issues.add(CellIssue(
+              '${d.label}: ${c.slot} ${c.courseCode} in ${c.venue} is in the grid '
+              'but not in the course list.',
+              d.label, kind, col));
         } else if (match.venue != c.venue) {
-          warnings.add('${d.label}: ${c.slot} ${c.courseCode} is in ${c.venue} in the grid '
-              'but ${match.venue} in the course list.');
+          issues.add(CellIssue(
+              '${d.label}: ${c.slot} ${c.courseCode} is in ${c.venue} in the grid '
+              'but ${match.venue} in the course list.',
+              d.label, kind, col));
         }
         cells.add(JoinedCell(dayLabel: d.label, kind: kind, column: col, cell: c, course: match));
       }
@@ -68,11 +96,12 @@ CourseCheck checkCourses(RawGrid grid, List<CourseEntry> entries) {
     for (final slot in e.slots) {
       final found = cells.any((j) => j.cell.courseCode == e.courseCode && j.cell.slot == slot);
       if (!found) {
-        warnings.add('The course list gives ${e.courseCode} slot $slot, but the grid does '
-            'not show it.');
+        issues.add(MissingSlotIssue(
+            'The course list gives ${e.courseCode} slot $slot, but the grid does not show it.',
+            e, slot));
       }
     }
   }
 
-  return CourseCheck(cells, entries.where((e) => e.hasNoClasses).toList(), warnings);
+  return CourseCheck(cells, entries.where((e) => e.hasNoClasses).toList(), issues);
 }

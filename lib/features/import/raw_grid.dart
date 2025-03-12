@@ -21,6 +21,9 @@ class RawGrid {
   final List<String> labStart;
   final List<String> labEnd;
   final List<RawDay> days;
+
+  /// False when the four class-time rows were not in the input.
+  bool get hasHeader => theoryStart.isNotEmpty;
 }
 
 /// One day of the grid: its label as printed (`TUE`) and the THEORY and LAB rows.

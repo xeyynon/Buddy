@@ -54,7 +54,12 @@ final _onlyDashes = RegExp(r'^[-_]+$');
 /// Works on whitespace-separated tokens, so tabs turned into spaces, joined or
 /// re-wrapped lines, CRLF and non-breaking spaces do not matter. Grid cells never
 /// contain spaces. Never throws.
-GridParseResult parseGridText(String text) {
+///
+/// With [allowMissingHeader], text that has the day rows but not the four
+/// class-time rows still parses: the grid then has empty header rows
+/// ([RawGrid.hasHeader] is false) and a warning says so. The importer uses this
+/// to fill the times from a known layout.
+GridParseResult parseGridText(String text, {bool allowMissingHeader = false}) {
   final tokens = _tokens(text);
   final warnings = <String>[];
 
@@ -67,6 +72,25 @@ GridParseResult parseGridText(String text) {
       for (var i = 0; i + 1 < tokens.length; i++)
         if (_dayLabels.contains(tokens[i]) && tokens[i + 1] == 'THEORY') i,
     ].isNotEmpty;
+    if (hasDays && allowMissingHeader) {
+      final d0 = [
+        for (var i = 0; i + 1 < tokens.length; i++)
+          if (_dayLabels.contains(tokens[i]) && tokens[i + 1] == 'THEORY') i,
+      ].first;
+      var n = 0;
+      while (d0 + 2 + n < tokens.length && tokens[d0 + 2 + n] != 'LAB') {
+        n++;
+      }
+      final read = _readDays(tokens, d0, n);
+      if (read.$2 != null) return read.$2!;
+      return GridParsed(
+        RawGrid(theoryStart: const [], theoryEnd: const [], labStart: const [], labEnd: const [],
+            days: read.$1),
+        [
+          'The class-time rows (THEORY / LAB Start and End) were not in the copied text.',
+        ],
+      );
+    }
     return hasDays
         ? const GridParseFailure(GridParseError.missingHeader,
             'The class times at the top of the grid are missing. Select the whole page '
@@ -123,39 +147,9 @@ GridParseResult parseGridText(String text) {
     }
   }
 
-  final days = <RawDay>[];
-  while (p + 1 < tokens.length && _dayLabels.contains(tokens[p]) && tokens[p + 1] == 'THEORY') {
-    final label = tokens[p];
-    p += 2;
-    if (p + n > tokens.length) {
-      return GridParseFailure(GridParseError.truncated,
-          'The copied text stops inside the $label THEORY row. Select all and copy again.');
-    }
-    final theory = tokens.sublist(p, p + n);
-    p += n;
-    if (p >= tokens.length) {
-      return GridParseFailure(GridParseError.truncated,
-          'The copied text stops before the $label LAB row. Select all and copy again.');
-    }
-    if (tokens[p] != 'LAB') {
-      return GridParseFailure(GridParseError.rowLength,
-          'The $label THEORY row does not have $n cells. The copy may be damaged; '
-          'copy the page again.');
-    }
-    p++;
-    if (p + n > tokens.length) {
-      return GridParseFailure(GridParseError.truncated,
-          'The copied text stops inside the $label LAB row. Select all and copy again.');
-    }
-    final lab = tokens.sublist(p, p + n);
-    p += n;
-    if (lab.contains('THEORY') || lab.any(_dayLabels.contains)) {
-      return GridParseFailure(GridParseError.rowLength,
-          'The $label LAB row does not have $n cells. The copy may be damaged; '
-          'copy the page again.');
-    }
-    days.add(RawDay(label, theory, lab));
-  }
+  final read = _readDays(tokens, p, n);
+  if (read.$2 != null) return read.$2!;
+  final days = read.$1;
   if (days.isEmpty) {
     return const GridParseFailure(GridParseError.noDays,
         'The class times were found but no day rows (TUE, WED, ...). Select all and copy again.');
@@ -170,6 +164,44 @@ GridParseResult parseGridText(String text) {
     ),
     warnings,
   );
+}
+
+/// Reads `DAY THEORY <n cells> LAB <n cells>` groups from [p] on.
+(List<RawDay>, GridParseFailure?) _readDays(List<String> tokens, int p, int n) {
+  final days = <RawDay>[];
+  while (p + 1 < tokens.length && _dayLabels.contains(tokens[p]) && tokens[p + 1] == 'THEORY') {
+    final label = tokens[p];
+    p += 2;
+    if (p + n > tokens.length) {
+      return (days, GridParseFailure(GridParseError.truncated,
+          'The copied text stops inside the $label THEORY row. Select all and copy again.'));
+    }
+    final theory = tokens.sublist(p, p + n);
+    p += n;
+    if (p >= tokens.length) {
+      return (days, GridParseFailure(GridParseError.truncated,
+          'The copied text stops before the $label LAB row. Select all and copy again.'));
+    }
+    if (tokens[p] != 'LAB') {
+      return (days, GridParseFailure(GridParseError.rowLength,
+          'The $label THEORY row does not have $n cells. The copy may be damaged; '
+          'copy the page again.'));
+    }
+    p++;
+    if (p + n > tokens.length) {
+      return (days, GridParseFailure(GridParseError.truncated,
+          'The copied text stops inside the $label LAB row. Select all and copy again.'));
+    }
+    final lab = tokens.sublist(p, p + n);
+    p += n;
+    if (lab.contains('THEORY') || lab.any(_dayLabels.contains)) {
+      return (days, GridParseFailure(GridParseError.rowLength,
+          'The $label LAB row does not have $n cells. The copy may be damaged; '
+          'copy the page again.'));
+    }
+    days.add(RawDay(label, theory, lab));
+  }
+  return (days, null);
 }
 
 /// Whitespace tokens, with cells that a line wrap split in two joined again
