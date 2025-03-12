@@ -21,7 +21,7 @@ GridParsed parsed(String text) {
 }
 
 SlotTemplate templateFrom(String text, String folder) =>
-    SlotTemplate.fromRawGrid(parsed(text).grid, semester: seed(folder).semester);
+    SlotTemplate.fromRawGrid(parsed(text).grid, semester: seed(folder).semester, semesterId: seed(folder).semesterId);
 
 GridParseFailure failure(String text) {
   final r = parseGridText(text);
@@ -50,7 +50,7 @@ void main() {
         test('$folder / $file', () {
           final r = parsed(read(folder, file));
           expect(r.warnings, isEmpty);
-          expect(SlotTemplate.fromRawGrid(r.grid, semester: seed(folder).semester), seed(folder));
+          expect(SlotTemplate.fromRawGrid(r.grid, semester: seed(folder).semester, semesterId: seed(folder).semesterId), seed(folder));
           final cells = [
             for (final d in r.grid.days) ...[...d.theory, ...d.lab],
           ];
@@ -90,7 +90,7 @@ void main() {
     test('grid pasted twice: first one used, with a warning', () {
       final r = parsed('$original\n$original');
       expect(r.warnings.single, contains('2 times'));
-      expect(SlotTemplate.fromRawGrid(r.grid, semester: seed(folder).semester), seed(folder));
+      expect(SlotTemplate.fromRawGrid(r.grid, semester: seed(folder).semester, semesterId: seed(folder).semesterId), seed(folder));
     });
   });
 

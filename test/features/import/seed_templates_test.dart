@@ -17,7 +17,7 @@ final update = Platform.environment['UPDATE_SEEDS'] == '1';
 SlotTemplate derived(String folder) {
   final meta = jsonDecode(File('$vtopDir/$folder/meta.json').readAsStringSync()) as Map;
   return SlotTemplate.fromRawGrid(gridFromCopyFile(copyOf(folder)),
-      semester: meta['semester'] as String);
+      semester: meta['semester'] as String, semesterId: folder.substring(0, 9));
 }
 
 void main() {
@@ -31,7 +31,7 @@ void main() {
         final t = derived(folder);
         File('$seedDir/$folder.json')
             .writeAsStringSync('${const JsonEncoder.withIndent('  ').convert(t.toJson())}\n');
-        index.add({'file': '$folder.json', 'semester': t.semester!});
+        index.add({'file': '$folder.json', 'semester': t.semester!, 'semesterId': t.semesterId!});
       }
       File('$seedDir/index.json')
           .writeAsStringSync('${const JsonEncoder.withIndent('  ').convert(index)}\n');
@@ -52,6 +52,7 @@ void main() {
           jsonDecode(File('$seedDir/$folder.json').readAsStringSync()));
       expect(shipped, derived(folder));
       expect(shipped.semester, isNotNull);
+      expect(shipped.semesterId, folder.substring(0, 9));
     });
   }
 
