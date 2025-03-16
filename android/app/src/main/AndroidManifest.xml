@@ -1,10 +1,13 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Required permissions -->
+    <!-- Class reminders (flutter_local_notifications). Play-safe exact alarms:
+         SCHEDULE_EXACT_ALARM is asked for at run time; without it reminders fall
+         back to inexact timing (MD/decisions.md DEC-020, bug B-07). -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
-    <uses-permission android:name="android.permission.USE_EXACT_ALARM"/>
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+    <!-- Route C: VTOP opened inside the app (webview_flutter, DEC-019). -->
+    <uses-permission android:name="android.permission.INTERNET"/>
 
     <application
         android:label="flutter_catalog"
@@ -31,26 +34,21 @@
             </intent-filter>
         </activity>
 
-        <!-- Required for flutter_local_notifications -->
-        <receiver 
-            android:name="com.dexterous.flutterlocalnotifications.receivers.NotificationBroadcastReceiver"
-            android:exported="false"/>
-            
-        <receiver 
-            android:name="com.dexterous.flutterlocalnotifications.receivers.ScheduledNotificationReceiver"
-            android:exported="false"/>
-        
+        <!-- flutter_local_notifications 23: fires scheduled reminders, and re-arms
+             them after a reboot or app update (bugs B-05, B-06). -->
         <receiver
-            android:name="com.dexterous.flutterlocalnotifications.receivers.ActionBroadcastReceiver"
-            android:exported="false"/>
-            
-        <receiver 
-            android:name="com.dexterous.flutterlocalnotifications.receivers.AlarmBroadcastReceiver"
-            android:exported="false"/>
-            
-        <receiver 
-            android:name="com.dexterous.flutterlocalnotifications.receivers.DismissedNotificationReceiver"
-            android:exported="false"/>
+            android:exported="false"
+            android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver"/>
+        <receiver
+            android:exported="false"
+            android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+                <action android:name="android.intent.action.QUICKBOOT_POWERON"/>
+                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/>
+            </intent-filter>
+        </receiver>
 
         <!-- Meta-data required for Flutter plugins -->
         <meta-data
@@ -59,6 +57,11 @@
     </application>
 
     <queries>
+        <!-- "Open VTOP in Chrome" (url_launcher) on Android 11+ package visibility. -->
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="https"/>
+        </intent>
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
