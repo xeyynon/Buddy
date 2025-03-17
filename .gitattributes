@@ -1,0 +1,3 @@
+# Test fixtures are byte-exact copies of real VTOP pages and screenshots:
+# never convert their line endings (a CRLF checkout broke the line-ending test).
+test/fixtures/** -text
