@@ -31,20 +31,17 @@ dependencies:
   flutter:
     sdk: flutter
 
-  # The following adds the Cupertino Icons font to your application.
-  # Use with the CupertinoIcons class for iOS style icons.
-  cupertino_icons: ^1.0.8
-  google_fonts: ^6.3.3
-  velocity_x: ^4.3.1
-  flutter_animate: ^4.5.0
   flutter_file_dialog: ^3.3.6
   shared_preferences: ^2.5.2
   url_launcher: ^6.1.14
   file_picker: ^13.6.0
-  intl: ^0.20.2
   flutter_local_notifications: ^23.0.4
   timezone: ^0.11.2
   flutter_timezone: ^4.1.0
+  # Route C: VTOP inside the app (DEC-011, DEC-019).
+  webview_flutter: ^4.14.1
+  # Route A (screenshots): on-device text recognition, Latin model bundled (DEC-007).
+  google_mlkit_text_recognition: ^1.0.3
 
 dev_dependencies:
   flutter_test:
@@ -53,6 +50,8 @@ dev_dependencies:
     sdk: flutter
   # Recommended lint set, activated in analysis_options.yaml.
   flutter_lints: ^5.0.0
+  # Fake WebView platform for the VTOP screen's widget tests (route C).
+  webview_flutter_platform_interface: ^2.15.1
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -66,9 +65,6 @@ flutter:
 
   # To add assets to your application, add an assets section, like this:
   assets:
-    - assets/images/
-    - assets/files/
-    - assets/files/final_timetable.json
     # Reference slot templates derived from verified VTOP captures (DEC-014).
     - assets/templates/vitap/
   #   - images/a_dot_ham.jpeg
