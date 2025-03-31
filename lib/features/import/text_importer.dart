@@ -1,4 +1,5 @@
 import '../../models/class_session.dart';
+import '../../models/time_range.dart';
 import '../../models/timetable.dart';
 import 'course_join.dart';
 import 'course_list.dart';
@@ -85,26 +86,27 @@ ImportOutcome importFromText(
   if (grid.hasHeader) {
     try {
       own = SlotTemplate.fromRawGrid(grid, semesterId: semesterId);
-    } on TemplateException catch (e) {
-      return ImportFailed('The timetable grid could not be read: ${e.message} '
-          'Copy the page again; if it keeps happening, the page layout may have changed.');
+    } on TemplateException {
+      // The exception text ("THEORY column 3: ...") is for developers; never shown (O-05).
+      return const ImportFailed('The timetable grid could not be read. Copy the page again; if it '
+          'keeps happening, VTOP may have changed its Time Table page.');
     }
   } else {
     if (known == null) {
       return const ImportFailed('The class times (THEORY / LAB Start and End rows) are '
-          'missing from the copy, and this timetable does not match any semester layout the '
-          'app knows. Select all on the Time Table page and copy again.');
+          'missing from the copy, and no semester the app knows has the same slots, so they '
+          'cannot be filled in. Select all on the Time Table page and copy again.');
     }
     final timesAgree = sameLayout.every((t) => t.timeDifferences(known).isEmpty);
     if (!timesAgree) {
-      return const ImportFailed('The class times are missing from the copy and more than '
-          'one known semester has this layout with different times. Select all on the Time '
+      return const ImportFailed('The class times are missing from the copy, and the semesters '
+          'the app knows with the same slots have different class times. Select all on the Time '
           'Table page and copy again.');
     }
     own = known;
     timesInferred = true;
-    notes.add('The class times were not in the copied text, so they were taken from the '
-        '${known.semester ?? 'matching'} layout. Check them.');
+    notes.add('The class times were not in the copied text, so they were taken from '
+        '${_timetableOf(known)}, which has the same slots. Check them.');
   }
 
   final differing = known == null || timesInferred
@@ -138,19 +140,15 @@ ImportOutcome importFromText(
     );
     if (timesInferred) {
       s.mark(DraftField.time, Certainty.inferred,
-          'Time taken from the ${own.semester ?? 'known'} layout (not in the copy).');
+          'Time taken from ${_timetableOf(own)} (not in the copy).');
     }
     if (differing.contains((j.kind, j.column))) {
       final theirs = known!.timeAt(j.kind, j.column);
       s.mark(DraftField.time, Certainty.doubtful,
-          'The copy says ${s.time} but the ${known.semester ?? 'known'} layout says $theirs.');
+          'The copy says ${_range(s.time)} but ${_timetableOf(known)} says ${_range(theirs)}.');
     }
-    final otherRow = _rowComponents[j.kind == SessionKind.theory ? SessionKind.lab : SessionKind.theory]!;
-    if (otherRow.contains(c.component)) {
-      s.mark(DraftField.cell, Certainty.doubtful,
-          '${c.component} is a ${j.kind == SessionKind.theory ? 'lab' : 'theory'} code but this '
-          'class is in the ${j.kind == SessionKind.theory ? 'THEORY' : 'LAB'} row.');
-    }
+    final rowConflict = componentRowConflict(j.kind, c.component);
+    if (rowConflict != null) s.mark(DraftField.cell, Certainty.doubtful, rowConflict);
     final expected = _typeComponent[j.course?.courseType];
     if (expected != null && expected != c.component) {
       s.mark(DraftField.cell, Certainty.doubtful,
@@ -180,7 +178,17 @@ ImportOutcome importFromText(
     notes: notes,
     semesterId: semesterId,
     semesterName: known != null && known.semesterId == semesterId ? known.semester : null,
+    layout: own,
   ));
+}
+
+/// Why [component] cannot be in a [kind] row (e.g. ELA in a THEORY row), or null.
+/// Shared by every import route.
+String? componentRowConflict(SessionKind kind, String component) {
+  final otherRow = _rowComponents[kind == SessionKind.theory ? SessionKind.lab : SessionKind.theory]!;
+  if (!otherRow.contains(component)) return null;
+  return '$component is a ${kind == SessionKind.theory ? 'lab' : 'theory'} code but this '
+      'class is in the ${kind == SessionKind.theory ? 'THEORY' : 'LAB'} row.';
 }
 
 /// The semester id shared by every class number (first 9 characters,
@@ -188,8 +196,17 @@ ImportOutcome importFromText(
 String? _semesterId(List<CourseEntry> entries, List<String> notes) {
   final ids = {for (final e in entries) if (e.classNumber.length >= 9) e.classNumber.substring(0, 9)};
   if (ids.length > 1) {
-    notes.add('The course list mixes semesters (${ids.join(', ')}). Copy one semester at a time.');
+    // The ids (AP2025264, ...) are internal; the student sees semester names (U-17).
+    notes.add('The course list has classes from more than one semester. Copy one semester at a time.');
     return null;
   }
   return ids.isEmpty ? null : ids.first;
 }
+
+/// "the Winter Semester 2024-25 timetable", or a plain description when the
+/// known semester has no name. Never "layout" (bugs.md O-05).
+String _timetableOf(SlotTemplate t) =>
+    t.semester == null ? 'the timetable of a semester the app knows' : 'the ${t.semester} timetable';
+
+/// "16:00–16:45" (en dash, as the app shows times; lib/app/format.dart formatRange).
+String _range(TimeRange? t) => t == null ? 'no time' : '${t.start}–${t.end}';

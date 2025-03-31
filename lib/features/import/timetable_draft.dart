@@ -2,6 +2,7 @@ import '../../models/class_session.dart';
 import '../../models/time_range.dart';
 import '../../models/timetable.dart';
 import 'course_list.dart';
+import 'slot_template.dart';
 
 /// How sure the importer is about one field.
 enum Certainty {
@@ -82,9 +83,12 @@ class TimetableDraft {
     required List<String> notes,
     this.semesterId,
     this.semesterName,
+    this.layout,
+    List<String> matchedSemesters = const [],
   })  : sessions = List.unmodifiable(sessions),
         withoutClasses = List.unmodifiable(withoutClasses),
-        notes = List.unmodifiable(notes);
+        notes = List.unmodifiable(notes),
+        matchedSemesters = List.unmodifiable(matchedSemesters);
 
   final ImportSource source;
   final List<DraftSession> sessions;
@@ -100,6 +104,17 @@ class TimetableDraft {
 
   /// From a known layout with the same id; null if unknown (ask the student).
   final String? semesterName;
+
+  /// The slot grid and times this import read (or, when its own times were
+  /// missing, the known layout it used), so classes added on the review screen
+  /// get the same times. Null when the import has no grid.
+  final SlotTemplate? layout;
+
+  /// Names of the known semesters whose slot grid this import matched, when
+  /// the import does not name its semester (screenshots, bugs.md O-07). Only
+  /// suggestions: two semesters can share a grid, so none is ever picked for
+  /// the student. Empty when nothing matched or the import names its semester.
+  final List<String> matchedSemesters;
 
   List<DraftSession> get toReview => [for (final s in sessions) if (s.needsReview) s];
 
