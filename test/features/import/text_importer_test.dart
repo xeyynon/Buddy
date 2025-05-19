@@ -6,6 +6,7 @@ import 'package:timetable/features/import/slot_template.dart';
 import 'package:timetable/features/import/text_importer.dart';
 import 'package:timetable/features/import/timetable_draft.dart';
 import 'package:timetable/models/class_session.dart';
+import 'package:timetable/models/time_range.dart';
 
 import '../../support/grid_from_copy.dart';
 
@@ -76,15 +77,37 @@ void main() {
         expect(d.sessions[i].certainty[DraftField.time], Certainty.inferred);
       }
       expect(d.toReview.length, d.sessions.length);
-      expect(d.notes.single, contains('were not in the copied text'));
       // Fall and Winter 2025-26 share this layout; the class numbers pick Winter.
       expect(d.semesterName, 'Winter Semester 2025-26');
+      // Plain words, never "layout" (O-05).
+      expect(d.notes.single, 'The class times were not in the copied text, so they were taken from the '
+          'Winter Semester 2025-26 timetable, which has the same slots. Check them.');
+      expect(d.sessions.first.notes.single, 'Time taken from the Winter Semester 2025-26 timetable (not in the copy).');
+    });
+
+    test('...but fail in plain words when the semesters with these slots have different times', () {
+      // Winter 2025-26 and a hand-made copy of it whose first class time ends later.
+      final winter = layouts.singleWhere((t) => t.semesterId == 'AP2025264');
+      final i = winter.columns.indexWhere((c) => c.theory != null);
+      final c = winter.columns[i];
+      final later = TimeRange(c.theory!.start, winter.columns.lastWhere((c) => c.theory != null).theory!.end);
+      final changed = SlotTemplate(
+        campus: winter.campus,
+        semester: 'Hand-made test semester',
+        columns: [...winter.columns]..[i] = GridColumn(theory: later, lab: c.lab),
+        days: winter.days,
+      );
+      final r = importFromText(noHeader, layouts: [winter, changed]);
+      expect((r as ImportFailed).message, 'The class times are missing from the copy, and the semesters the app '
+          'knows with the same slots have different class times. Select all on the Time Table page and copy again.');
     });
 
     test('...but fail when no known layout matches exactly', () {
       final altered = noHeader.replaceFirst('\tTGG1\t', '\tTXX1\t');
       expect(altered, isNot(noHeader));
-      expect(failureOf(altered), contains('does not match any semester layout'));
+      expect(failureOf(altered), 'The class times (THEORY / LAB Start and End rows) are missing from the copy, '
+          'and no semester the app knows has the same slots, so they cannot be filled in. Select all on the '
+          'Time Table page and copy again.');
     });
   });
 
@@ -109,7 +132,8 @@ void main() {
       expect(s.certainty[DraftField.time], Certainty.doubtful);
       expect(s.kind, SessionKind.theory);
       expect(s.time.toString(), '09:00-09:40');
-      expect(s.notes.single, 'The copy says 09:00-09:40 but the Winter Semester 2024-25 layout says 09:00-09:50.');
+      // Times with an en dash, as the app shows them; "timetable", not "layout".
+      expect(s.notes.single, 'The copy says 09:00–09:40 but the Winter Semester 2024-25 timetable says 09:00–09:50.');
     }
     expect(flagged.map((s) => s.slot), contains('A1'));
     expect(d.sessions.where((s) => s.kind == SessionKind.lab).every((s) => !s.needsReview), isTrue);
@@ -162,13 +186,26 @@ void main() {
     expect(d.notes.single, contains('2 times'));
   });
 
+  test('class times that do not make sense: plain words, no developer text (O-05)', () {
+    final full = text('AP2024254_winter_2024-25');
+    final lines = full.replaceAll('\r', '').split('\n');
+    final endRow = lines.indexWhere((l) => l.startsWith('THEORY\tStart')) + 1;
+    final cells = lines[endRow].split('\t');
+    cells[2] = '08:30'; // column 1 now ends before it starts (09:00)
+    final broken = ([...lines]..[endRow] = cells.join('\t')).join('\n');
+    expect(failureOf(broken), 'The timetable grid could not be read. Copy the page again; '
+        'if it keeps happening, VTOP may have changed its Time Table page.');
+  });
+
   test('course rows from two semesters are noted and no semester is assumed', () {
     final other = text('AP2025264_winter_2025-26');
     final otherList = other.substring(0, other.indexOf('THEORY\tStart'));
     final d = draftOf('$otherList\n${text('AP2024254_winter_2024-25')}');
     expect(d.semesterId, isNull);
     expect(d.semesterName, isNull);
-    expect(d.notes.any((n) => n.contains('mixes semesters (AP2025264, AP2024254)')), isTrue);
+    // The internal ids are not shown (U-17).
+    expect(d.notes, contains('The course list has classes from more than one semester. Copy one semester at a time.'));
+    expect(d.notes.where((n) => n.contains('AP20')), isEmpty);
   });
 
   test('not a timetable at all', () {
