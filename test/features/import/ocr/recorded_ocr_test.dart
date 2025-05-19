@@ -150,6 +150,15 @@ void main() {
     expect(d.notes.where((n) => n.contains('shows TEE1') || n.contains('shows L4,') || n.contains('shows F1,')), isEmpty);
   }, skip: skip, timeout: const Timeout(Duration(minutes: 3)));
 
+  test('O-09: whole-grid screenshots read in tiles give every class exactly (real ML Kit, 2026-12-09)', () async {
+    for (final name in ['sem4_layoutA', 'classmate_phone_jpg', 'classmate_phone_pageheader_jpg', 'desktop_winter_2025-26']) {
+      final s = recSets.firstWhere((x) => x.name == name);
+      final (want, out) = await run(s);
+      expect(out, isA<ImportReady>(), reason: name);
+      expect(answerOf((out as ImportReady).draft), want, reason: name);
+    }
+  }, skip: skip, timeout: const Timeout(Duration(minutes: 3)));
+
   test('sem3: the misread room stays flagged', () async {
     final d = await draftOf('sem3_layoutC');
     final l31 = d.sessions.firstWhere((x) => x.slot == 'L31');
