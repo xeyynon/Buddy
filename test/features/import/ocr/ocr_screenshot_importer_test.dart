@@ -194,13 +194,15 @@ void main() {
     });
   });
 
+  // The recordings are the user's own data and are not in git: without them
+  // this group skips (like recorded_ocr_test.dart) instead of failing.
+  const recording = 'test/fixtures/ocr_recordings/ocr_sem4_layoutA_sem4_layoutA.png.json';
   group('small text read in tiles (bugs.md O-09)', () {
     // First read: the REAL ML Kit recording of sem4 (S23 Ultra, 2026-12-09):
     // 13 px text, 31 of 110 header / class cells read. Tile reads: VTOP's own
     // text (as SyntheticOcr places it) moved into each tile's scaled pixels.
     const png = 'test/fixtures/screenshots/sem4_layoutA.png';
     const folder = 'AP2024254_winter_2024-25';
-    const recording = 'test/fixtures/ocr_recordings/ocr_sem4_layoutA_sem4_layoutA.png.json';
     late Directory root;
     late OcrPage firstRead;
     late List<Tile> plan;
@@ -244,7 +246,7 @@ void main() {
       expect(ocr.paths, phoneShots);
       expect(root.listSync(), isEmpty);
     });
-  });
+  }, skip: File(recording).existsSync() ? false : 'ML Kit recordings not present (user data, not in git)');
 
   test('ScreenshotImporter contract', () {
     expect(OcrScreenshotImporter(), isA<ScreenshotImporter>());
